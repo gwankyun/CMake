@@ -4,24 +4,20 @@
 .. _`CMakePresets.configurePresets.toolset.value`:
 
 ``value``
-  An optional string representing the value.
+  一个可选字符串，表示该值。
 
 .. _`CMakePresets.configurePresets.toolset.strategy`:
 
 ``strategy``
-  An optional string telling CMake how to handle the field.
-  Valid values are:
+  一个可选字符串，告知 CMake 如何处理该字段。有效取值为：
 
   ``"set"``
-    Set the respective value. This will result in an error for generators
-    that do not support the respective field.
+    设置相应的值。对于不支持相应字段的生成器，这将导致错误。
 
   ``"external"``
-    Do not set the value, even if the generator supports it. This is
-    useful if, for example, a preset uses the Ninja generator, and an IDE
-    knows how to set up the Visual C++ environment from the architecture
-    and toolset fields. In that case, CMake will ignore the field, but
-    the IDE can use them to set up the environment before invoking CMake.
+    不设置该值，即使生成器支持它。例如，当预设使用 Ninja 生成器，而 IDE 知道如何根据
+    架构和工具集字段搭建 Visual C++ 环境时，这就很有用。此时，CMake
+    会忽略该字段，但 IDE 可以在调用 CMake 之前 利用这些字段搭建好环境。
 
-  If no ``strategy`` field is given, or if the field uses the string form
-  rather than the object form, the behavior is the same as ``"set"``.
+  如果未给出 ``strategy`` 字段，或者该字段使用的是字符串形式而非对象形式，
+  则行为与 ``"set"`` 相同。

@@ -1135,7 +1135,7 @@
     },
     "configurePresets.architecture.value@v1..": {
       "type": "string",
-      "description": "An optional string representing the value."
+      "description": "一个可选字符串，表示该值。"
     },
     "configurePresets.architecture.strategy@v1..": {
       "type": "string",
@@ -1192,7 +1192,7 @@
     },
     "configurePresets.toolset.value@v1..": {
       "type": "string",
-      "description": "An optional string representing the value."
+      "description": "一个可选字符串，表示该值。"
     },
     "configurePresets.toolset.strategy@v1..": {
       "type": "string",

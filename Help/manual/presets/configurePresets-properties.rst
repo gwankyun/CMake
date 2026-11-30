@@ -59,44 +59,37 @@
 .. _`CMakePresets.configurePresets.generator`:
 
 ``generator``
-  An optional string representing the
-  :manual:`generator <cmake-generators(7)>` to use for the preset.
+  一个可选字符串，表示该预设使用的 :manual:`生成器 <cmake-generators(7)>`。
 
   .. presets-versionchanged:: 3
 
-    If omitted, CMake will fall back to regular generator discovery
-    procedure. In previous versions, if not specified, this field
-    must be inherited from the ``inherits`` preset (unless this
-    preset is ``hidden``).
+    如果省略，CMake 将回退到常规的生成器发现流程。在之前的版本中，若未指定，
+    此字段必须从 ``inherits`` 预设继承（除非该预设为 ``hidden``）。
 
-  Note that for :ref:`Visual Studio generators`, unlike in the
-  command line :cmake-option:`-G` argument, you cannot include the
-  platform name in the generator name. Use the ``architecture``
-  field instead.
+  注意，对于 :ref:`Visual Studio 生成器 <Visual Studio Generators>`，
+  与命令行 :cmake-option:`-G` 参数不同，你不能在生成器名称中
+  包含平台名称，而应改用 ``architecture`` 字段。
 
 .. _`CMakePresets.configurePresets.architecture`:
 
 ``architecture``
-  Optional field representing the platform for
-  :manual:`generators <cmake-generators(7)>` that support it.
+  一个可选字段，为支持该概念的
+  :manual:`生成器 <cmake-generators(7)>` 指定平台。
 
-  See :option:`cmake -A` for possible values.
+  可选值参见 :option:`cmake -A`。
 
-  ``architecture`` may be either a string or an object with the
-  following fields:
+  ``architecture`` 可以是字符串，也可以是包含以下字段的对象：
 
   .. include:: presets/architecture-properties.rst
 
 .. _`CMakePresets.configurePresets.toolset`:
 
 ``toolset``
-  Optional field representing the toolset for
-  :manual:`generators <cmake-generators(7)>` that support it.
+  一个可选字段，为支持该概念的 :manual:`生成器 <cmake-generators(7)>` 指定工具集。
 
-  See :option:`cmake -T` for possible values.
+  可选值参见 :option:`cmake -T`。
 
-  ``toolset`` may be either a string or an object with the following
-  fields:
+  ``toolset`` 可以是字符串，也可以是包含以下字段的对象：
 
   .. include:: presets/toolset-properties.rst
 
@@ -105,11 +98,9 @@
 ``toolchainFile``
   .. presets-versionadded:: 3
 
-  An optional string representing the path to the toolchain file.
-  This field supports |macro-expansion|. If a relative path is
-  specified, it is calculated relative to the build directory, and if
-  not found, relative to the source directory. This field takes
-  precedence over any :variable:`CMAKE_TOOLCHAIN_FILE` value.
+  一个可选字符串，表示工具链文件的路径。此字段支持 |macro-expansion|。
+  若指定的是相对路径，则该路径相对于构建目录计算；如果在那里找不到，则相对于源目录计算。
+  此字段优先于任何 :variable:`CMAKE_TOOLCHAIN_FILE` 变量值。
 
 .. _`CMakePresets.configurePresets.graphviz`:
 
