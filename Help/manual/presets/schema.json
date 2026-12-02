@@ -1224,7 +1224,7 @@
     },
     "configurePresets.cmakeExecutable@v1..": {
       "type": "string",
-      "description": "An optional string representing the path to the CMake executable to use for this preset. This is reserved for use by IDEs, and is not used by CMake itself. IDEs that use this field should expand any macros in it."
+      "description": "一个可选字符串，表示该预设使用的 CMake 可执行文件的路径。此字段保留给 IDE 使用， CMake 本身并不使用它。使用此字段的 IDE 应当自行展开其中的宏。"
     },
     "configurePresets.cacheVariables@v1..v9": {
       "type": "object",

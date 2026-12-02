@@ -107,71 +107,54 @@
 ``graphviz``
   .. presets-versionadded:: 10
 
-  An optional string representing the path to the graphviz input
-  file, that will contain all the library and executable dependencies
-  in the project. See the documentation for
-  :option:`cmake --graphviz` for more details.
+  一个可选字符串，表示 graphviz 输入文件的路径，该文件将包含项目中所有库与
+  可执行文件之间的依赖关系。详见 :option:`cmake --graphviz` 的文档。
 
-  This field supports |macro-expansion|. If a relative path is
-  specified, it is calculated relative to the current working
-  directory.
+  此字段支持 |macro-expansion|。若指定的是相对路径，则相对于当前工作目录计算。
 
 .. _`CMakePresets.configurePresets.binaryDir`:
 
 ``binaryDir``
-  An optional string representing the path to the output binary
-  directory. This field supports |macro-expansion|. If a relative
-  path is specified, it is calculated relative to the source
-  directory.
+  一个可选字符串，表示输出二进制目录的路径。此字段支持 |macro-expansion|。
+  若指定的是相对路径，则相对于源目录计算。
 
   .. presets-versionchanged:: 3
 
-    If omitted, CMake will calculate the path using regular methods.
-    In previous versions, if not specified, this field must be
-    inherited from the ``inherits`` preset (unless this preset is
-    ``hidden``).
+    如果省略，CMake 将按常规方式计算该路径。在之前的版本中，若未指定，此字段必须从
+    ``inherits`` 预设继承（除非该预设为 ``hidden``）。
 
 .. _`CMakePresets.configurePresets.installDir`:
 
 ``installDir``
   .. presets-versionadded:: 3
 
-  An optional string representing the path to the installation
-  directory, which will be used as the
-  :variable:`CMAKE_INSTALL_PREFIX` variable. This field supports
-  |macro-expansion|. If a relative path is specified, it is
-  calculated relative to the source directory.
+  一个可选字符串，表示安装目录的路径，它将被用作
+  :variable:`CMAKE_INSTALL_PREFIX` 变量的值。此字段支持 |macro-expansion|。
+  若指定的是相对路径，则相对于源目录计算。
 
 .. _`CMakePresets.configurePresets.cmakeExecutable`:
 
 ``cmakeExecutable``
-  An optional string representing the path to the CMake executable to use for this preset. This is reserved for use by IDEs, and is not used by CMake itself. IDEs that use this field should expand any macros in it.
+  一个可选字符串，表示该预设使用的 CMake 可执行文件的路径。此字段保留给 IDE 使用， CMake 本身并不使用它。使用此字段的 IDE 应当自行展开其中的宏。
 
 .. _`CMakePresets.configurePresets.cacheVariables`:
 
 ``cacheVariables``
-  An optional map of cache variables. The key is the variable name
-  (which may not be an empty string), and the value is either
-  ``null``, a boolean (which is equivalent to a value of ``"TRUE"``
-  or ``"FALSE"`` and a type of ``BOOL``), a string representing the
-  value of the variable (which supports |macro-expansion|), or an
-  object with the following fields:
+  一个包含缓存变量的可选映射。键是变量名，不得为空字符串；值可以是 ``null``、
+  布尔值（等价于值 ``"TRUE"`` 或 ``"FALSE"``、类型为 ``BOOL``）、表示变量值
+  的字符串（支持 |macro-expansion|），或包含以下字段的对象：
 
   ``type``
-    An optional string representing the type of the variable.
+    一个可选字符串，表示变量的类型。
 
   ``value``
-    A required string or boolean representing the value of the
-    variable. A boolean is equivalent to ``"TRUE"`` or ``"FALSE"``.
-    This field supports |macro-expansion|.
+    一个必需的字符串或布尔值，表示变量的值。布尔值等价于 ``"TRUE"`` 或
+    ``"FALSE"``。此字段支持 |macro-expansion|。
 
-  Cache variables are inherited through the ``inherits`` field, and
-  the preset's variables will be the union of its own
-  ``cacheVariables`` and the ``cacheVariables`` from all its parents.
-  If multiple presets in this union define the same variable, the
-  standard rules of ``inherits`` are applied. Setting a variable to
-  ``null`` causes it to not be set, even if a value was inherited
-  from another preset.
+  缓存变量通过 ``inherits`` 字段继承，预设的变量是其自身 ``cacheVariables``
+  与所有父预设的 ``cacheVariables`` 的并集。如果并集中的多个预设定义了同一个变量，
+  则应用 ``inherits`` 的标准规则。将变量设置为 ``null`` 会使该变量不被设置，
+  即使它的值继承自其他预设。
 
 .. _`CMakePresets.configurePresets.environment`:
 
