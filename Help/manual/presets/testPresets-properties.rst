@@ -85,30 +85,24 @@
 .. _`CMakePresets.testPresets.inheritConfigureEnvironment`:
 
 ``inheritConfigureEnvironment``
-  An optional boolean that defaults to ``true``. If ``true``, the
-  environment variables from the associated configure preset are
-  inherited after all inherited test preset environments, but before
-  environment variables explicitly specified in this test preset.
+  一个可选布尔值，默认为 ``true``。若为 ``true``，来自所关联配置预设的环境变量
+  会在所有被继承的测试预设环境之后、在本测试预设显式指定的环境变量之前被继承。
 
 .. _`CMakePresets.testPresets.configuration`:
 
 ``configuration``
-  An optional string. Equivalent to passing
-  :ctest-option:`--build-config` on the command line.
+  一个可选字符串。等价于在命令行上传递 :ctest-option:`--build-config`。
 
 .. _`CMakePresets.testPresets.overwriteConfigurationFile`:
 
 ``overwriteConfigurationFile``
-  An optional array of configuration options to overwrite options
-  specified in the CTest configuration file. Equivalent to passing
-  :ctest-option:`--overwrite` for each value in the array. The array
-  values support |macro-expansion|.
+  一个可选数组，包含用于覆盖 CTest 配置文件中所指定选项的配置选项。等价于为数组
+  中的每个值传递一次 :ctest-option:`--overwrite`。数组值支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.output`:
 
 ``output``
-  An optional object specifying output options.
-  The object may contain the following fields:
+  一个可选对象，指定输出选项。该对象可以包含以下字段：
 
   .. include:: presets/testOutput-properties.rst
 

@@ -1154,18 +1154,15 @@ properties:
             all inherited test preset environments, but before environment
             variables explicitly specified in this test preset.
           sphinxDescription: |
-            An optional boolean that defaults to ``true``. If ``true``, the
-            environment variables from the associated configure preset are
-            inherited after all inherited test preset environments, but before
-            environment variables explicitly specified in this test preset.
+            一个可选布尔值，默认为 ``true``。若为 ``true``，来自所关联配置预设的环境变量
+            会在所有被继承的测试预设环境之后、在本测试预设显式指定的环境变量之前被继承。
         configuration:
           type: string
           description:
             An optional string. Equivalent to passing --build-config on the
             command line.
           sphinxDescription: |
-            An optional string. Equivalent to passing
-            :ctest-option:`--build-config` on the command line.
+            一个可选字符串。等价于在命令行上传递 :ctest-option:`--build-config`。
         overwriteConfigurationFile:
           type: array
           description:
@@ -1173,10 +1170,8 @@ properties:
             specified in the CTest configuration file. Equivalent to passing
             ``--overwrite`` for each value in the array.
           sphinxDescription: |
-            An optional array of configuration options to overwrite options
-            specified in the CTest configuration file. Equivalent to passing
-            :ctest-option:`--overwrite` for each value in the array. The array
-            values support |macro-expansion|.
+            一个可选数组，包含用于覆盖 CTest 配置文件中所指定选项的配置选项。等价于为数组
+            中的每个值传递一次 :ctest-option:`--overwrite`。数组值支持 |macro-expansion|。
           items:
             type: string
             description:
@@ -1187,8 +1182,7 @@ properties:
           description:
             An optional object specifying output options.
           sphinxDescription: |
-            An optional object specifying output options.
-            The object may contain the following fields:
+            一个可选对象，指定输出选项。该对象可以包含以下字段：
 
             .. include:: presets/testOutput-properties.rst
           properties:
@@ -1198,8 +1192,8 @@ properties:
                 An optional boolean. If true, equivalent to passing --progress
                 on the command line.
               sphinxDescription: |
-                An optional bool. If ``true``, equivalent to passing
-                :ctest-option:`--progress` on the command line.
+                一个可选布尔值。若为 ``true``，等价于在命令行上传递
+                :ctest-option:`--progress`。
             verbosity:
               type: string
               enum:
@@ -1214,52 +1208,48 @@ properties:
                 --extra-verbose on the command line).
                 '
               sphinxDescription: |
-                An optional string specifying verbosity level. Must be one of
-                the following:
+                一个可选字符串，指定详细程度级别。必须为以下取值之一：
 
                 ``default``
-                  Equivalent to passing no verbosity flags on the command line.
+                  等价于不在命令行上传递任何详细程度标志。
 
                 ``verbose``
-                  Equivalent to passing :ctest-option:`--verbose` on the
-                  command line.
+                  等价于在命令行上传递 :ctest-option:`--verbose`。
 
                 ``extra``
-                  Equivalent to passing :ctest-option:`--extra-verbose` on the
-                  command line.
+                  等价于在命令行上传递 :ctest-option:`--extra-verbose`。
             debug:
               type: boolean
               description:
                 An optional boolean. If true, equivalent to passing --debug on
                 the command line.
               sphinxDescription: |
-                An optional bool. If ``true``, equivalent to passing
-                :ctest-option:`--debug` on the command line.
+                一个可选布尔值。若为 ``true``，等价于在命令行上传递
+                :ctest-option:`--debug`。
             outputOnFailure:
               type: boolean
               description:
                 An optional boolean. If true, equivalent to passing
                 --output-on-failure on the command line.
               sphinxDescription: |
-                An optional bool. If ``true``, equivalent to passing
-                :ctest-option:`--output-on-failure` on the command line.
+                一个可选布尔值。若为 ``true``，等价于在命令行上传递
+                :ctest-option:`--output-on-failure`。
             quiet:
               type: boolean
               description:
                 An optional boolean. If true, equivalent to passing --quiet on
                 the command line.
               sphinxDescription: |
-                An optional bool. If ``true``, equivalent to passing
-                :ctest-option:`--quiet` on the command line.
+                一个可选布尔值。若为 ``true``，等价于在命令行上传递
+                :ctest-option:`--quiet`。
             outputLogFile:
               type: string
               description:
                 An optional string specifying a path to a log file. Equivalent
                 to passing --output-log on the command line.
               sphinxDescription: |
-                An optional string specifying a path to a log file. Equivalent
-                to passing :ctest-option:`--output-log` on the command line.
-                This field supports |macro-expansion|.
+                一个可选字符串，指定日志文件的路径。等价于在命令行上传递
+                :ctest-option:`--output-log`。此字段支持 |macro-expansion|。
             outputJUnitFile:
               since: 6
               type: string
@@ -1267,9 +1257,8 @@ properties:
                 An optional string specifying a path to a JUnit file.
                 Equivalent to passing --output-junit on the command line.
               sphinxDescription: |
-                An optional string specifying a path to a JUnit file.
-                Equivalent to passing :ctest-option:`--output-junit` on the
-                command line. This field supports |macro-expansion|.
+                一个可选字符串，指定 JUnit 文件的路径。等价于在命令行上传递
+                :ctest-option:`--output-junit`。此字段支持 |macro-expansion|。
             labelSummary:
               type: boolean
               description:

@@ -4,59 +4,54 @@
 .. _`CMakePresets.testPresets.output.shortProgress`:
 
 ``shortProgress``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--progress` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--progress`。
 
 .. _`CMakePresets.testPresets.output.verbosity`:
 
 ``verbosity``
-  An optional string specifying verbosity level. Must be one of
-  the following:
+  一个可选字符串，指定详细程度级别。必须为以下取值之一：
 
   ``default``
-    Equivalent to passing no verbosity flags on the command line.
+    等价于不在命令行上传递任何详细程度标志。
 
   ``verbose``
-    Equivalent to passing :ctest-option:`--verbose` on the
-    command line.
+    等价于在命令行上传递 :ctest-option:`--verbose`。
 
   ``extra``
-    Equivalent to passing :ctest-option:`--extra-verbose` on the
-    command line.
+    等价于在命令行上传递 :ctest-option:`--extra-verbose`。
 
 .. _`CMakePresets.testPresets.output.debug`:
 
 ``debug``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--debug` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--debug`。
 
 .. _`CMakePresets.testPresets.output.outputOnFailure`:
 
 ``outputOnFailure``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--output-on-failure` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--output-on-failure`。
 
 .. _`CMakePresets.testPresets.output.quiet`:
 
 ``quiet``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--quiet` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--quiet`。
 
 .. _`CMakePresets.testPresets.output.outputLogFile`:
 
 ``outputLogFile``
-  An optional string specifying a path to a log file. Equivalent
-  to passing :ctest-option:`--output-log` on the command line.
-  This field supports |macro-expansion|.
+  一个可选字符串，指定日志文件的路径。等价于在命令行上传递
+  :ctest-option:`--output-log`。此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.output.outputJUnitFile`:
 
 ``outputJUnitFile``
   .. presets-versionadded:: 6
 
-  An optional string specifying a path to a JUnit file.
-  Equivalent to passing :ctest-option:`--output-junit` on the
-  command line. This field supports |macro-expansion|.
+  一个可选字符串，指定 JUnit 文件的路径。等价于在命令行上传递
+  :ctest-option:`--output-junit`。此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.output.labelSummary`:
 
