@@ -591,8 +591,7 @@ properties:
           description:
             An optional object specifying the warnings to enable.
           sphinxDescription: |
-            An optional object specifying the warnings to enable.
-            The object may contain the following fields:
+            一个可选对象，指定要启用的警告。该对象可以包含以下字段：
 
             .. include:: presets/warnings-properties.rst
           properties:
@@ -606,12 +605,9 @@ properties:
                 -Wno-deprecated on the command line. This may not be set
                 to false if errors.deprecated is set to true.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :option:`-Wdeprecated <cmake -W>` or
-                :option:`-Wno-deprecated <cmake -Wno->`
-                on the command line.
-                This may not be set to ``false``
-                if ``errors.deprecated`` is set to ``true``.
+                一个可选布尔值。等价于在命令行上传递 :option:`-Wdeprecated <cmake -W>`
+                或 :option:`-Wno-deprecated <cmake -Wno->`。如果 ``errors.deprecated``
+                被设置为 ``true``，则此项不能设置为 ``false``。
             dev:
               until: 12
               type: boolean
@@ -620,12 +616,9 @@ properties:
                 -Wno-dev on the command line. This may not be set
                 to false if errors.dev is set to true.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :option:`-Wdev <cmake -W>` or
-                :option:`-Wno-dev <cmake -Wno->`
-                on the command line.
-                This may not be set to ``false``
-                if ``errors.dev`` is set to ``true``.
+                一个可选布尔值。等价于在命令行上传递 :option:`-Wdev <cmake -W>`
+                或 :option:`-Wno-dev <cmake -Wno->`。如果 ``errors.dev``
+                被设置为 ``true``，则此项不能设置为 ``false``。
             uninitialized:
               type: boolean
               description:
@@ -633,12 +626,9 @@ properties:
                 -Wno-uninitialized on the command line. This may not be set
                 to false if errors.uninitialized is set to true.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :option:`-Wuninitialized <cmake -W>` or
-                :option:`-Wno-uninitialized <cmake -Wno->`
-                on the command line.
-                This may not be set to ``false``
-                if ``errors.uninitialized`` is set to ``true``.
+                一个可选布尔值。等价于在命令行上传递 :option:`-Wuninitialized <cmake -W>`
+                或 :option:`-Wno-uninitialized <cmake -Wno->`。 如果
+                ``errors.uninitialized`` 被设置为 ``true``，则此项不能设置为 ``false``。
             unusedCli:
               type: boolean
               description:
@@ -1265,16 +1255,16 @@ properties:
                 An optional boolean. If false, equivalent to passing
                 --no-label-summary on the command line.
               sphinxDescription: |
-                An optional bool. If ``false``, equivalent to passing
-                :ctest-option:`--no-label-summary` on the command line.
+                一个可选布尔值。若为 ``false``，等价于在命令行上传递
+                :ctest-option:`--no-label-summary`。
             subprojectSummary:
               type: boolean
               description:
                 An optional boolean. If false, equivalent to passing
                 --no-subproject-summary on the command line.
               sphinxDescription: |
-                An optional bool. If ``false``, equivalent to passing
-                :ctest-option:`--no-subproject-summary` on the command line.
+                一个可选布尔值。若为 ``false``，等价于在命令行上传递
+                :ctest-option:`--no-subproject-summary`。
             maxPassedTestOutputSize:
               type: integer
               description:

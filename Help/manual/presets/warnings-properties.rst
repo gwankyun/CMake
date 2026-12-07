@@ -6,86 +6,77 @@
 ``author``
   .. presets-versionadded:: 12
 
-  An optional boolean. Equivalent to passing :option:`-Wauthor <cmake -W>` or
-  :option:`-Wno-author <cmake -Wno->` on the command line.
-  This may not be set to ``false`` if ``errors.author`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wauthor <cmake -W>` 或
+  :option:`-Wno-author <cmake -Wno->`。
+  如果 ``errors.author`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.deprecated`:
 
 ``deprecated``
-  An optional boolean. Equivalent to passing
-  :option:`-Wdeprecated <cmake -W>` or
-  :option:`-Wno-deprecated <cmake -Wno->`
-  on the command line.
-  This may not be set to ``false``
-  if ``errors.deprecated`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wdeprecated <cmake -W>`
+  或 :option:`-Wno-deprecated <cmake -Wno->`。如果 ``errors.deprecated``
+  被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.dev`:
 
 ``dev``
   .. presets-versionremoved:: 12
 
-  An optional boolean. Equivalent to passing
-  :option:`-Wdev <cmake -W>` or
-  :option:`-Wno-dev <cmake -Wno->`
-  on the command line.
-  This may not be set to ``false``
-  if ``errors.dev`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wdev <cmake -W>`
+  或 :option:`-Wno-dev <cmake -Wno->`。如果 ``errors.dev``
+  被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.experimental`:
 
 ``experimental``
   .. presets-versionadded:: 12
 
-  An optional boolean. Equivalent to passing :option:`-Wexperimental <cmake -W>` or
-  :option:`-Wno-experimental <cmake -Wno->` on the command line.
-  This may not be set to ``false`` if ``errors.experimental`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wexperimental <cmake -W>` 或
+  :option:`-Wno-experimental <cmake -Wno->`。
+  如果 ``errors.experimental`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.installAbsoluteDestination`:
 
 ``installAbsoluteDestination``
   .. presets-versionadded:: 12
 
-  An optional boolean. Equivalent to passing :option:`-Winstall-absolute-destination <cmake -W>` or
-  :option:`-Wno-install-absolute-destination <cmake -Wno->` on the command line.
-  This may not be set to ``false`` if ``errors.installAbsoluteDestination`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Winstall-absolute-destination <cmake -W>` 或
+  :option:`-Wno-install-absolute-destination <cmake -Wno->`。
+  如果 ``errors.installAbsoluteDestination`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.nonTargetDirective`:
 
 ``nonTargetDirective``
   .. presets-versionadded:: 13
 
-  An optional boolean. Equivalent to passing :option:`-Wnon-target-directive <cmake -W>` or
-  :option:`-Wno-non-target-directive <cmake -Wno->` on the command line.
-  This may not be set to ``false`` if ``errors.nonTargetDirective`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wnon-target-directive <cmake -W>` 或
+  :option:`-Wno-non-target-directive <cmake -Wno->`。
+  如果 ``errors.nonTargetDirective`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.policy`:
 
 ``policy``
   .. presets-versionadded:: 12
 
-  An optional boolean. Equivalent to passing :option:`-Wpolicy <cmake -W>` or
-  :option:`-Wno-policy <cmake -Wno->` on the command line.
-  This may not be set to ``false`` if ``errors.policy`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wpolicy <cmake -W>` 或
+  :option:`-Wno-policy <cmake -Wno->`。
+  如果 ``errors.policy`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.strict`:
 
 ``strict``
   .. presets-versionadded:: 13
 
-  An optional boolean. Equivalent to passing :option:`-Wstrict <cmake -W>` or
-  :option:`-Wno-strict <cmake -Wno->` on the command line.
-  This may not be set to ``false`` if ``errors.strict`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wstrict <cmake -W>` 或
+  :option:`-Wno-strict <cmake -Wno->`。
+  如果 ``errors.strict`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.uninitialized`:
 
 ``uninitialized``
-  An optional boolean. Equivalent to passing
-  :option:`-Wuninitialized <cmake -W>` or
-  :option:`-Wno-uninitialized <cmake -Wno->`
-  on the command line.
-  This may not be set to ``false``
-  if ``errors.uninitialized`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wuninitialized <cmake -W>`
+  或 :option:`-Wno-uninitialized <cmake -Wno->`。 如果
+  ``errors.uninitialized`` 被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.unusedCli`:
 

@@ -56,14 +56,14 @@
 .. _`CMakePresets.testPresets.output.labelSummary`:
 
 ``labelSummary``
-  An optional bool. If ``false``, equivalent to passing
-  :ctest-option:`--no-label-summary` on the command line.
+  一个可选布尔值。若为 ``false``，等价于在命令行上传递
+  :ctest-option:`--no-label-summary`。
 
 .. _`CMakePresets.testPresets.output.subprojectSummary`:
 
 ``subprojectSummary``
-  An optional bool. If ``false``, equivalent to passing
-  :ctest-option:`--no-subproject-summary` on the command line.
+  一个可选布尔值。若为 ``false``，等价于在命令行上传递
+  :ctest-option:`--no-subproject-summary`。
 
 .. _`CMakePresets.testPresets.output.maxPassedTestOutputSize`:
 

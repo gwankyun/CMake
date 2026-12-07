@@ -50,9 +50,9 @@ WARNING_DESCRIPTION = (
     'This may not be set to false if errors.{p} is set to true.'
 )
 WARNING_SPHINX_DESCRIPTION = """
-An optional boolean. Equivalent to passing :option:`-W{c} <cmake -W>` or
-:option:`-Wno-{c} <cmake -Wno->` on the command line.
-This may not be set to ``false`` if ``errors.{p}`` is set to ``true``.
+一个可选布尔值。等价于在命令行上传递 :option:`-W{c} <cmake -W>` 或
+:option:`-Wno-{c} <cmake -Wno->`。
+如果 ``errors.{p}`` 被设置为 ``true``，则此项不能设置为 ``false``。
 """.strip()
 ERROR_DESCRIPTION = (
     'An optional boolean. '

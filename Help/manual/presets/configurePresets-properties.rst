@@ -174,8 +174,7 @@
 .. _`CMakePresets.configurePresets.warnings`:
 
 ``warnings``
-  An optional object specifying the warnings to enable.
-  The object may contain the following fields:
+  一个可选对象，指定要启用的警告。该对象可以包含以下字段：
 
   .. include:: presets/warnings-properties.rst
 
