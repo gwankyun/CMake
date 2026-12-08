@@ -4,38 +4,32 @@
 .. _`CMakePresets.configurePresets.trace.mode`:
 
 ``mode``
-  An optional string that specifies the trace mode.
-  Valid values are:
+  一个可选字符串，指定追踪模式。有效取值为：
 
   ``on``
-    Causes a trace of all calls made and from where to be
-    printed. Equivalent to passing :cmake-option:`--trace`
-    on the command line.
+    会打印所有调用及其来源位置的追踪信息。等价于在命令行上传递
+    :cmake-option:`--trace`。
 
   ``off``
-    A trace of all calls will not be printed.
+    不会打印所有调用的追踪信息。
 
   ``expand``
-    Causes a trace with variables expanded of all calls made
-    and from where to be printed. Equivalent to passing
-    :cmake-option:`--trace-expand` on the command line.
+    会打印所有调用及其来源位置的追踪信息，其中变量引用会被展开。
+    等价于在命令行上传递 :cmake-option:`--trace-expand`。
 
 .. _`CMakePresets.configurePresets.trace.format`:
 
 ``format``
-  An optional string that specifies the format output of the
-  trace. Valid values are:
+  一个可选字符串，指定追踪的输出格式。有效取值为：
 
   ``human``
-    Prints each trace line in a human-readable format.
-    This is the default format. Equivalent to passing
-    :cmake-option:`--trace-format=human`
-    on the command line.
+    以人类可读的格式打印每行追踪信息。这是默认格式。
+    等价于在命令行上传递
+    :cmake-option:`--trace-format=human`。
 
   ``json-v1``
-    Prints each line as a separate JSON document. Equivalent
-    to passing :cmake-option:`--trace-format=json-v1`
-    on the command line.
+    将每一行打印为单独的 JSON 文档。等价于在命令行上
+    传递 :cmake-option:`--trace-format=json-v1`。
 
 .. _`CMakePresets.configurePresets.trace.source`:
 

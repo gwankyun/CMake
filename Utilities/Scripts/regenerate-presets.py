@@ -60,9 +60,9 @@ ERROR_DESCRIPTION = (
     'This may not be set to true if warnings.{p} is set to false.'
 )
 ERROR_SPHINX_DESCRIPTION = """
-An optional boolean. Equivalent to passing :cmake-option:`-Werror={c}` or
-:cmake-option:`-Wno-error={c}` on the command line.
-This may not be set to ``true`` if ``warnings.{p}`` is set to ``false``.
+一个可选布尔值。等价于在命令行上传递 :cmake-option:`-Werror={c}` 或
+:cmake-option:`-Wno-error={c}`。
+如果 ``warnings.{p}`` 被设置为 ``false``，则此项不能设置为 ``true``。
 """.strip()
 
 

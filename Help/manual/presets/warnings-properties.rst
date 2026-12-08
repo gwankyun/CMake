@@ -81,16 +81,12 @@
 .. _`CMakePresets.configurePresets.warnings.unusedCli`:
 
 ``unusedCli``
-  An optional boolean. Equivalent to passing
-  :option:`-Wunused-cli <cmake -W>` or
-  :option:`-Wno-unused-cli <cmake -Wno->`
-  on the command line.
-  This may not be set to ``false``
-  if ``errors.unusedCli`` is set to ``true``.
+  一个可选布尔值。等价于在命令行上传递 :option:`-Wunused-cli <cmake -W>`
+  或 :option:`-Wno-unused-cli <cmake -Wno->`。如果 ``errors.unusedCli``
+  被设置为 ``true``，则此项不能设置为 ``false``。
 
 .. _`CMakePresets.configurePresets.warnings.systemVars`:
 
 ``systemVars``
-  An optional boolean. Setting this to ``true`` is equivalent to
-  passing :cmake-option:`--check-system-vars` on the command
-  line.
+  一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+  :cmake-option:`--check-system-vars`。

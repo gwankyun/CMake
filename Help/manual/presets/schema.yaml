@@ -636,12 +636,9 @@ properties:
                 -Wno-unused-cli on the command line. This may not be set
                 to false if errors.unusedCli is set to true.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :option:`-Wunused-cli <cmake -W>` or
-                :option:`-Wno-unused-cli <cmake -Wno->`
-                on the command line.
-                This may not be set to ``false``
-                if ``errors.unusedCli`` is set to ``true``.
+                一个可选布尔值。等价于在命令行上传递 :option:`-Wunused-cli <cmake -W>`
+                或 :option:`-Wno-unused-cli <cmake -Wno->`。如果 ``errors.unusedCli``
+                被设置为 ``true``，则此项不能设置为 ``false``。
             systemVars:
               sort: false
               type: boolean
@@ -649,17 +646,15 @@ properties:
                 An optional boolean. Setting this to true is equivalent to
                 passing --check-system-vars on the command line.
               sphinxDescription: |
-                An optional boolean. Setting this to ``true`` is equivalent to
-                passing :cmake-option:`--check-system-vars` on the command
-                line.
+                一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+                :cmake-option:`--check-system-vars`。
           unevaluatedProperties: false
         errors:
           type: object
           description:
             An optional object specifying the errors to enable.
           sphinxDescription: |
-            An optional object specifying the errors to enable.
-            The object may contain the following fields:
+            一个可选对象，指定要启用的错误。该对象可以包含以下字段：
 
             .. include:: presets/errors-properties.rst
           properties:
@@ -674,12 +669,11 @@ properties:
                 on the command line. This may not be set
                 to true if warnings.deprecated is set to false.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :cmake-option:`-Werror=deprecated` or
-                :cmake-option:`-Wno-error=deprecated`
-                on the command line.
-                This may not be set to ``true``
-                if ``warnings.deprecated`` is set to ``false``.
+                一个可选布尔值。等价于在命令行上传递
+                :cmake-option:`-Werror=deprecated` 或
+                :cmake-option:`-Wno-error=deprecated`。
+                如果 ``warnings.deprecated`` 被设置为 ``false``，
+                则此项不能设置为 ``true``。
             dev:
               until: 12
               type: boolean
@@ -689,12 +683,11 @@ properties:
                 on the command line. This may not be set
                 to true if warnings.dev is set to false.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :cmake-option:`-Werror=dev` or
-                :cmake-option:`-Wno-error=dev`
-                on the command line.
-                This may not be set to ``true``
-                if ``warnings.dev`` is set to ``false``.
+                一个可选布尔值。等价于在命令行上传递
+                :cmake-option:`-Werror=dev` 或
+                :cmake-option:`-Wno-error=dev`。
+                如果 ``warnings.dev`` 被设置为 ``false``，
+                则此项不能设置为 ``true``。
             uninitialized:
               since: 12
               type: boolean
@@ -704,12 +697,11 @@ properties:
                 on the command line. This may not be set
                 to true if warnings.uninitialized is set to false.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :cmake-option:`-Werror=uninitialized` or
-                :cmake-option:`-Wno-error=uninitialized`
-                on the command line.
-                This may not be set to ``true``
-                if ``warnings.uninitialized`` is set to ``false``.
+                一个可选布尔值。等价于在命令行上传递
+                :cmake-option:`-Werror=uninitialized` 或
+                :cmake-option:`-Wno-error=uninitialized`。
+                如果 ``warnings.uninitialized`` 被设置为 ``false``，
+                则此项不能设置为 ``true``。
             unusedCli:
               since: 12
               type: boolean
@@ -719,20 +711,18 @@ properties:
                 on the command line. This may not be set
                 to true if warnings.unusedCli is set to false.
               sphinxDescription: |
-                An optional boolean. Equivalent to passing
-                :cmake-option:`-Werror=unused-cli` or
-                :cmake-option:`-Wno-error=unused-cli`
-                on the command line.
-                This may not be set to ``true``
-                if ``warnings.unusedCli`` is set to ``false``.
+                一个可选布尔值。等价于在命令行上传递
+                :cmake-option:`-Werror=unused-cli` 或
+                :cmake-option:`-Wno-error=unused-cli`。
+                如果 ``warnings.unusedCli`` 被设置为 ``false``，
+                则此项不能设置为 ``true``。
           unevaluatedProperties: false
         debug:
           type: object
           description:
             An optional object specifying debug options.
           sphinxDescription: |
-            An optional object specifying debug options.
-            The object may contain the following fields:
+            一个可选对象，指定调试选项。该对象可以包含以下字段：
 
             .. include:: presets/debug-properties.rst
           properties:
@@ -742,24 +732,24 @@ properties:
                 An optional boolean. Setting this to true is equivalent to
                 passing --debug-output on the command line.
               sphinxDescription: |
-                An optional boolean. Setting this to ``true`` is equivalent to
-                passing :cmake-option:`--debug-output` on the command line.
+                一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+                :cmake-option:`--debug-output`。
             tryCompile:
               type: boolean
               description:
                 An optional boolean. Setting this to true is equivalent to
                 passing --debug-trycompile on the command line.
               sphinxDescription: |
-                An optional boolean. Setting this to ``true`` is equivalent to
-                passing :cmake-option:`--debug-trycompile` on the command line.
+                一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+                :cmake-option:`--debug-trycompile`。
             find:
               type: boolean
               description:
                 An optional boolean. Setting this to true is equivalent to
                 passing --debug-find on the command line.
               sphinxDescription: |
-                An optional boolean. Setting this to ``true`` is equivalent to
-                passing :cmake-option:`--debug-find` on the command line.
+                一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+                :cmake-option:`--debug-find`。
           unevaluatedProperties: false
         trace:
           since: 7
@@ -767,8 +757,7 @@ properties:
           description:
             An optional object specifying trace options.
           sphinxDescription: |
-            An optional object specifying trace options.
-            The object may contain the following fields:
+            一个可选对象，指定追踪选项。该对象可以包含以下字段：
 
             .. include:: presets/trace-properties.rst
           properties:
@@ -781,21 +770,18 @@ properties:
               description:
                 An optional string that specifies the trace mode.
               sphinxDescription: |
-                An optional string that specifies the trace mode.
-                Valid values are:
+                一个可选字符串，指定追踪模式。有效取值为：
 
                 ``on``
-                  Causes a trace of all calls made and from where to be
-                  printed. Equivalent to passing :cmake-option:`--trace`
-                  on the command line.
+                  会打印所有调用及其来源位置的追踪信息。等价于在命令行上传递
+                  :cmake-option:`--trace`。
 
                 ``off``
-                  A trace of all calls will not be printed.
+                  不会打印所有调用的追踪信息。
 
                 ``expand``
-                  Causes a trace with variables expanded of all calls made
-                  and from where to be printed. Equivalent to passing
-                  :cmake-option:`--trace-expand` on the command line.
+                  会打印所有调用及其来源位置的追踪信息，其中变量引用会被展开。
+                  等价于在命令行上传递 :cmake-option:`--trace-expand`。
             format:
               type: string
               enum:
@@ -804,19 +790,16 @@ properties:
               description:
                 An optional string that specifies the trace output format.
               sphinxDescription: |
-                An optional string that specifies the format output of the
-                trace. Valid values are:
+                一个可选字符串，指定追踪的输出格式。有效取值为：
 
                 ``human``
-                  Prints each trace line in a human-readable format.
-                  This is the default format. Equivalent to passing
-                  :cmake-option:`--trace-format=human`
-                  on the command line.
+                  以人类可读的格式打印每行追踪信息。这是默认格式。
+                  等价于在命令行上传递
+                  :cmake-option:`--trace-format=human`。
 
                 ``json-v1``
-                  Prints each line as a separate JSON document. Equivalent
-                  to passing :cmake-option:`--trace-format=json-v1`
-                  on the command line.
+                  将每一行打印为单独的 JSON 文档。等价于在命令行上
+                  传递 :cmake-option:`--trace-format=json-v1`。
             source:
               anyOf:
               - type: string

@@ -181,16 +181,14 @@
 .. _`CMakePresets.configurePresets.errors`:
 
 ``errors``
-  An optional object specifying the errors to enable.
-  The object may contain the following fields:
+  一个可选对象，指定要启用的错误。该对象可以包含以下字段：
 
   .. include:: presets/errors-properties.rst
 
 .. _`CMakePresets.configurePresets.debug`:
 
 ``debug``
-  An optional object specifying debug options.
-  The object may contain the following fields:
+  一个可选对象，指定调试选项。该对象可以包含以下字段：
 
   .. include:: presets/debug-properties.rst
 
@@ -199,7 +197,6 @@
 ``trace``
   .. presets-versionadded:: 7
 
-  An optional object specifying trace options.
-  The object may contain the following fields:
+  一个可选对象，指定追踪选项。该对象可以包含以下字段：
 
   .. include:: presets/trace-properties.rst

@@ -4,17 +4,17 @@
 .. _`CMakePresets.configurePresets.debug.output`:
 
 ``output``
-  An optional boolean. Setting this to ``true`` is equivalent to
-  passing :cmake-option:`--debug-output` on the command line.
+  一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+  :cmake-option:`--debug-output`。
 
 .. _`CMakePresets.configurePresets.debug.tryCompile`:
 
 ``tryCompile``
-  An optional boolean. Setting this to ``true`` is equivalent to
-  passing :cmake-option:`--debug-trycompile` on the command line.
+  一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+  :cmake-option:`--debug-trycompile`。
 
 .. _`CMakePresets.configurePresets.debug.find`:
 
 ``find``
-  An optional boolean. Setting this to ``true`` is equivalent to
-  passing :cmake-option:`--debug-find` on the command line.
+  一个可选布尔值。将此项设置为 ``true`` 等价于在命令行上传递
+  :cmake-option:`--debug-find`。
