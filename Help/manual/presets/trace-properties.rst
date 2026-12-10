@@ -34,14 +34,12 @@
 .. _`CMakePresets.configurePresets.trace.source`:
 
 ``source``
-  An optional array of strings representing the paths of source
-  files to be traced. This field can also be a string, which is
-  equivalent to an array containing one string. Equivalent to
-  passing :cmake-option:`--trace-source` on the command line.
+  一个可选的字符串数组，表示要追踪的源文件的路径。此字段也可以是单个字符串，
+  等价于只包含一个字符串的数组。等价于在命令行上传递
+  :cmake-option:`--trace-source`。
 
 .. _`CMakePresets.configurePresets.trace.redirect`:
 
 ``redirect``
-  An optional string specifying a path to a trace output file.
-  Equivalent to passing :cmake-option:`--trace-redirect` on the
-  command line.
+  一个可选字符串，指定追踪输出文件的路径。等价于在命令行上传递
+  :cmake-option:`--trace-redirect`。

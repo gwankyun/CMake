@@ -4,24 +4,19 @@
 .. _`CMakePresets.buildPresets.name`:
 
 ``name``
-  A required string representing the machine-friendly name of the
-  preset. This identifier is used in the
-  :option:`cmake --build --preset <cmake--build --preset>` option.
-  There must not be two build presets in the union of
-  ``CMakePresets.json`` and ``CMakeUserPresets.json`` in the same
-  directory with the same name. However, a build preset may have the
-  same name as a configure, test, package, or workflow preset.
+  一个必需字符串，表示该预设便于机器处理的名称。此标识符用于
+  :option:`cmake --build --preset <cmake--build --preset>` 选项。
+  在 ``CMakePresets.json`` 与 ``CMakeUserPresets.json`` 于同一
+  目录下的并集中，不得存在两个同名的构建预设。不过，构建
+  预设可以与配置、测试、打包或工作流预设同名。
 
 .. _`CMakePresets.buildPresets.hidden`:
 
 ``hidden``
-  An optional boolean specifying whether or not a preset should be
-  hidden. If a preset is hidden, it cannot be used in the
-  :cmake-build-option:`--preset` argument and does not have to have a
-  valid :preset:`buildPresets.configurePreset`, even from
-  inheritance. ``hidden`` presets are intended to be used as a base
-  for other presets to inherit via the
-  :preset:`buildPresets.inherits` field.
+  一个可选布尔值，指定是否隐藏该预设。如果预设被隐藏，它便不能用于
+  :cmake-build-option:`--preset` 参数，而且即使通过继承也不必具有有效的
+  :preset:`buildPresets.configurePreset`。``hidden`` 预设旨在作为基础，
+  供其他预设通过 :preset:`buildPresets.inherits` 字段继承。
 
 .. _`CMakePresets.buildPresets.inherits`:
 
@@ -78,71 +73,57 @@
 
   .. note::
 
-    For a CMake project using :module:`ExternalProject` with a
-    configuration preset having environment variables needed in the
-    ExternalProject, use a build preset that inherits that
-    configuration preset or the ExternalProject will not have the
-    environment variables set in the configuration preset. Example:
-    suppose the host defaults to one compiler (say Clang) and the user
-    wishes to use another compiler (say GCC). Set configuration preset
-    environment variables :envvar:`CC` and :envvar:`CXX` and use a
-    build preset that inherits that configuration preset. Otherwise the
-    ExternalProject may use a different (system default) compiler than
-    the top-level CMake project.
+    对于使用 :module:`ExternalProject` 的 CMake 项目，如果配置预设中设置了
+    ExternalProject 所需的环境变量，请使用继承该配置预设的构建预设，否则
+    ExternalProject 将无法获得配置预设中设置的环境变量。示例：假设主机默认使用
+    某一编译器（如 Clang），而用户希望使用另一编译器（如 GCC）。在配置预设中设置
+    环境变量 :envvar:`CC` 和 :envvar:`CXX`，并使用继承该配置预设的构建预设。
+    否则，ExternalProject 可能会使用与顶层 CMake 项目不同的（系统默认的）编译器。
 
 
 .. _`CMakePresets.buildPresets.configurePreset`:
 
 ``configurePreset``
-  An optional string specifying the name of a configure preset to
-  associate with this build preset. If ``configurePreset`` is not
-  specified, it must be inherited from the inherits preset (unless
-  this preset is hidden). The build directory is inferred from the
-  configure preset, so the build will take place in the same
-  ``binaryDir`` that the configuration did.
+  一个可选字符串，指定与此构建预设关联的配置预设的名称。如果未指定
+  ``configurePreset``，则它必须从继承预设继承（除非该预设为隐藏）。
+  构建目录是从配置预设推断出来的，因此构建将在配置所使用的同一个 ``binaryDir`` 中进行。
 
 .. _`CMakePresets.buildPresets.inheritConfigureEnvironment`:
 
 ``inheritConfigureEnvironment``
-  An optional boolean that defaults to ``true``. If ``true``, the
-  environment variables from the associated configure preset are
-  inherited after all inherited build preset environments, but before
-  environment variables explicitly specified in this build preset.
+  一个可选布尔值，默认为 ``true``。若为 ``true``，来自所关联配置预设的环境变量
+  会在所有被继承的构建预设环境之后、在本构建预设显式指定的环境变量之前被继承。
 
 .. _`CMakePresets.buildPresets.jobs`:
 
 ``jobs``
-  An optional integer. Equivalent to passing
-  :cmake-build-option:`--parallel` or ``-j`` on the command line.
-  If the value is ``0``, it is equivalent to passing ``--parallel``
-  with ``<jobs>`` omitted; alternatively, one can define the
-  environment variable :envvar:`CMAKE_BUILD_PARALLEL_LEVEL` as an
-  empty string using the ``environment`` field.
+  一个可选整数。等价于在命令行上传递 :cmake-build-option:`--parallel`
+  或 ``-j``。如果值为 ``0``，则等价于传递 ``--parallel`` 并省略 ``<jobs>``；
+  或者，也可以使用 ``environment`` 字段将环境变量
+  :envvar:`CMAKE_BUILD_PARALLEL_LEVEL` 定义为空字符串。
 
   .. versionchanged:: 4.3
 
-    This field does not accept negative integer values, regardless of
-    the version in the presets file.
+    无论预设文件中的版本为何，此字段都不再接受负整数值。
 
 .. _`CMakePresets.buildPresets.targets`:
 
 ``targets``
-  An optional string or array of strings. Equivalent to passing
-  :cmake-build-option:`--target` or ``-t`` on the command line.
-  Vendors may ignore the targets property or hide build presets that
-  explicitly specify targets. This field supports |macro-expansion|.
+  一个可选的字符串或字符串数组。等价于在命令行上传递
+  :cmake-build-option:`--target` 或 ``-t``。供应商可以选择
+  忽略 targets 属性，或隐藏显式指定了目标的构建预设。
+  此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.buildPresets.configuration`:
 
 ``configuration``
-  An optional string. Equivalent to passing
-  :cmake-build-option:`--config` on the command line.
+  一个可选字符串。等价于在命令行上传递 :cmake-build-option:`--config`。
 
 .. _`CMakePresets.buildPresets.cleanFirst`:
 
 ``cleanFirst``
-  An optional bool. If ``true``, equivalent to passing
-  :cmake-build-option:`--clean-first` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :cmake-build-option:`--clean-first`。
 
 .. _`CMakePresets.buildPresets.resolvePackageReferences`:
 
