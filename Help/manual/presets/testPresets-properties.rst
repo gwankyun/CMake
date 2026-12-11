@@ -4,23 +4,18 @@
 .. _`CMakePresets.testPresets.name`:
 
 ``name``
-  A required string representing the machine-friendly name of the
-  preset. This identifier is used in the :option:`ctest --preset`
-  option. There must not be two test presets in the union of
-  ``CMakePresets.json`` and ``CMakeUserPresets.json`` in the same
-  directory with the same name. However, a test preset may have the
-  same name as a configure, build, package, or workflow preset.
+  一个必需字符串，表示该预设便于机器处理的名称。此标识符用于
+  :option:`ctest --preset` 选项。在 ``CMakePresets.json`` 与
+  ``CMakeUserPresets.json`` 于同一目录下的并集中，不得存在
+  两个同名的测试预设。不过，测试预设可以与配置、构建、打包或工作流预设同名。
 
 .. _`CMakePresets.testPresets.hidden`:
 
 ``hidden``
-  An optional boolean specifying whether or not a preset should be
-  hidden. If a preset is hidden, it cannot be used in the
-  :ctest-option:`--preset` argument and does not have to have a valid
-  :preset:`testPresets.configurePreset`, even from
-  inheritance. ``hidden`` presets are intended to be used as a base
-  for other presets to inherit via the
-  :preset:`testPresets.inherits` field.
+  一个可选布尔值，指定是否隐藏该预设。如果预设被隐藏，它便不能用于
+  :ctest-option:`--preset` 参数，而且即使通过继承也不必具有有效的
+  :preset:`testPresets.configurePreset`。``hidden`` 预设旨在作为基础，
+  供其他预设通过 :preset:`testPresets.inherits` 字段继承。
 
 .. _`CMakePresets.testPresets.inherits`:
 
@@ -109,8 +104,7 @@
 .. _`CMakePresets.testPresets.filter`:
 
 ``filter``
-  An optional object specifying how to filter the tests to run.
-  The object may contain the following fields:
+  一个可选对象，指定如何筛选要运行的测试。该对象可以包含以下字段：
 
   .. include:: presets/filter-properties.rst
 

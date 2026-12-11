@@ -4,34 +4,29 @@
 .. _`CMakePresets.testPresets.filter.include.name`:
 
 ``name``
-  An optional string specifying a regex for test names.
-  Equivalent to passing :ctest-option:`--tests-regex` on the
-  command line. This field supports |macro-expansion|.
+  一个可选字符串，指定测试名称的正则表达式。等价于在命令行上传递
+  :ctest-option:`--tests-regex`。此字段支持 |macro-expansion|。
 
-  See the :ref:`CMake Language Regex Specification` for the
-  regex syntax.
+  正则表达式语法参见
+  :ref:`CMake 语言正则表达式规范 <CMake Language Regex Specification>`。
 
 .. _`CMakePresets.testPresets.filter.include.label`:
 
 ``label``
-  An optional string specifying a regex for test labels.
-  Equivalent to passing :ctest-option:`--label-regex` on the
-  command line. This field supports |macro-expansion|.
+  一个可选字符串，指定测试标签的正则表达式。等价于在命令行上传递
+  :ctest-option:`--label-regex`。此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.filter.include.useUnion`:
 
 ``useUnion``
-  An optional bool. Equivalent to passing
-  :ctest-option:`--union` on the command line.
+  一个可选布尔值。等价于在命令行上传递 :ctest-option:`--union`。
 
 .. _`CMakePresets.testPresets.filter.include.index`:
 
 ``index``
-  An optional object specifying tests to include by test
-  index. The object may contain the following fields. Can
-  also be an optional string specifying a file with the
-  command line syntax for
-  :ctest-option:`--tests-information`. If specified as a
-  string, this field supports |macro-expansion|.
+  一个可选对象，指定按测试索引包含哪些测试。该对象可以包含以下
+  字段。也可以是一个可选字符串，指定一个内容符合
+  :ctest-option:`--tests-information` 命令行语法的
+  文件。若指定为字符串，此字段支持 |macro-expansion|。
 
   .. include:: presets/index-properties.rst

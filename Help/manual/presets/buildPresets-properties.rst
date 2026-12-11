@@ -130,51 +130,40 @@
 ``resolvePackageReferences``
   .. presets-versionadded:: 4
 
-  An optional string that specifies the package resolve mode.
+  一个可选字符串，指定包解析模式。
 
-  Package references are used to define dependencies to packages from
-  external package managers. Currently only NuGet in combination with
-  the :ref:`Visual Studio generators` is supported. If there are no
-  targets that define package references, this option does nothing.
-  Valid values are:
+  包引用用于定义对外部包管理器中包的依赖。目前仅支持 NuGet 与
+  :ref:`Visual Studio 生成器 <Visual Studio generators>` 的组合。如果没有
+  定义包引用的目标，此选项不产生任何效果。有效取值为：
 
   ``on``
-    Causes package references to be resolved before attempting a
-    build.
+    会在尝试构建之前先解析包引用。
 
   ``off``
-    Package references will not be resolved. Note that this may cause
-    errors in some build environments, such as .NET SDK style
-    projects.
+    不解析包引用。注意，这在某些构建环境（如 .NET SDK 风格的项目）中可能导致错误。
 
   ``only``
-    Only resolve package references, but do not perform a build.
+    只解析包引用，不执行构建。
 
   .. note::
 
-    The command line parameter
-    :cmake-build-option:`--resolve-package-references`
-    will take priority over this setting. If the command line
-    parameter is not provided and this setting is not specified, an
-    environment-specific cache variable will be evaluated to decide,
-    if package restoration should be performed.
+    命令行参数 :cmake-build-option:`--resolve-package-references` 的优先
+    级高于此设置。若未提供命令行参数且未指定此设置，则将评估环境相关的缓存变量，
+    以决定是否执行包还原。
 
-    When using the :ref:`Visual Studio generators`,
-    package  references are defined using the
-    :prop_tgt:`VS_PACKAGE_REFERENCES` property. Package references
-    are restored using NuGet. It can be disabled by setting the
-    :variable:`CMAKE_VS_NUGET_PACKAGE_RESTORE` variable to ``OFF``.
-    This can also be done from within a configure preset.
+    使用 :ref:`Visual Studio 生成器 <Visual Studio generators>` 时，
+    包引用通过 :prop_tgt:`VS_PACKAGE_REFERENCES` 属性定义，并使用
+    NuGet 还原。将 :variable:`CMAKE_VS_NUGET_PACKAGE_RESTORE`
+    变量设置为 ``OFF`` 可以禁用还原；这也可以在配置预设中完成。
 
 .. _`CMakePresets.buildPresets.verbose`:
 
 ``verbose``
-  An optional boolean. If ``true``, equivalent to passing
-  :cmake-build-option:`--verbose` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :cmake-build-option:`--verbose`。
 
 .. _`CMakePresets.buildPresets.nativeToolOptions`:
 
 ``nativeToolOptions``
-  An optional array of strings. Equivalent to passing options after
-  :cmake-build-option:`--` on the command line. The array values
-  support |macro-expansion|.
+  一个可选的字符串数组。等价于在命令行上传递 :cmake-build-option:`--`
+  之后的选项。数组值支持 |macro-expansion|。

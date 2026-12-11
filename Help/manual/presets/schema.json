@@ -3075,19 +3075,19 @@
     },
     "testPresets.filter.include.index.start@v2..": {
       "type": "integer",
-      "description": "An optional integer specifying a test index at which to start testing."
+      "description": "一个可选整数，指定开始测试的测试索引。"
     },
     "testPresets.filter.include.index.end@v2..": {
       "type": "integer",
-      "description": "An optional integer specifying a test index at which to stop testing."
+      "description": "一个可选整数，指定停止测试的测试索引。"
     },
     "testPresets.filter.include.index.stride@v2..": {
       "type": "integer",
-      "description": "An optional integer specifying the increment."
+      "description": "一个可选整数，指定步长。"
     },
     "testPresets.filter.include.index.specificTests@v2..": {
       "type": "array",
-      "description": "An optional array of integers specifying specific test indices to run.",
+      "description": "一个可选的整数数组，指定要运行的特定测试索引。",
       "items": {
         "type": "integer",
         "description": "An integer specifying the test to run by index."

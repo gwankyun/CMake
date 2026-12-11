@@ -4,8 +4,7 @@
 .. _`CMakePresets.testPresets.filter.include`:
 
 ``include``
-  An optional object specifying which tests to include.
-  The object may contain the following fields:
+  一个可选对象，指定要包含哪些测试。该对象可以包含以下字段：
 
   .. include:: presets/include-properties.rst
 

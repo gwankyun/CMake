@@ -977,49 +977,39 @@ properties:
             (packages are not resolved prior to the build), and "only"
             (packages are resolved, but no build will be performed).
           sphinxDescription: |
-            An optional string that specifies the package resolve mode.
+            一个可选字符串，指定包解析模式。
 
-            Package references are used to define dependencies to packages from
-            external package managers. Currently only NuGet in combination with
-            the :ref:`Visual Studio generators` is supported. If there are no
-            targets that define package references, this option does nothing.
-            Valid values are:
+            包引用用于定义对外部包管理器中包的依赖。目前仅支持 NuGet 与
+            :ref:`Visual Studio 生成器 <Visual Studio generators>` 的组合。如果没有
+            定义包引用的目标，此选项不产生任何效果。有效取值为：
 
             ``on``
-              Causes package references to be resolved before attempting a
-              build.
+              会在尝试构建之前先解析包引用。
 
             ``off``
-              Package references will not be resolved. Note that this may cause
-              errors in some build environments, such as .NET SDK style
-              projects.
+              不解析包引用。注意，这在某些构建环境（如 .NET SDK 风格的项目）中可能导致错误。
 
             ``only``
-              Only resolve package references, but do not perform a build.
+              只解析包引用，不执行构建。
 
             .. note::
 
-              The command line parameter
-              :cmake-build-option:`--resolve-package-references`
-              will take priority over this setting. If the command line
-              parameter is not provided and this setting is not specified, an
-              environment-specific cache variable will be evaluated to decide,
-              if package restoration should be performed.
+              命令行参数 :cmake-build-option:`--resolve-package-references` 的优先
+              级高于此设置。若未提供命令行参数且未指定此设置，则将评估环境相关的缓存变量，
+              以决定是否执行包还原。
 
-              When using the :ref:`Visual Studio generators`,
-              package  references are defined using the
-              :prop_tgt:`VS_PACKAGE_REFERENCES` property. Package references
-              are restored using NuGet. It can be disabled by setting the
-              :variable:`CMAKE_VS_NUGET_PACKAGE_RESTORE` variable to ``OFF``.
-              This can also be done from within a configure preset.
+              使用 :ref:`Visual Studio 生成器 <Visual Studio generators>` 时，
+              包引用通过 :prop_tgt:`VS_PACKAGE_REFERENCES` 属性定义，并使用
+              NuGet 还原。将 :variable:`CMAKE_VS_NUGET_PACKAGE_RESTORE`
+              变量设置为 ``OFF`` 可以禁用还原；这也可以在配置预设中完成。
         verbose:
           type: boolean
           description:
             An optional boolean. If true, equivalent to passing --verbose on
             the command line.
           sphinxDescription: |
-            An optional boolean. If ``true``, equivalent to passing
-            :cmake-build-option:`--verbose` on the command line.
+            一个可选布尔值。若为 ``true``，等价于在命令行上传递
+            :cmake-build-option:`--verbose`。
         nativeToolOptions:
           type: array
           items:
@@ -1028,9 +1018,8 @@ properties:
             An optional array of strings. Equivalent to passing options after
             -- on the command line.
           sphinxDescription: |
-            An optional array of strings. Equivalent to passing options after
-            :cmake-build-option:`--` on the command line. The array values
-            support |macro-expansion|.
+            一个可选的字符串数组。等价于在命令行上传递 :cmake-build-option:`--`
+            之后的选项。数组值支持 |macro-expansion|。
       unevaluatedProperties: false
   testPresets:
     since: 2
@@ -1057,12 +1046,10 @@ properties:
             However, a test preset may have the same name as a configure,
             build, package, or workflow preset.
           sphinxDescription: |
-            A required string representing the machine-friendly name of the
-            preset. This identifier is used in the :option:`ctest --preset`
-            option. There must not be two test presets in the union of
-            ``CMakePresets.json`` and ``CMakeUserPresets.json`` in the same
-            directory with the same name. However, a test preset may have the
-            same name as a configure, build, package, or workflow preset.
+            一个必需字符串，表示该预设便于机器处理的名称。此标识符用于
+            :option:`ctest --preset` 选项。在 ``CMakePresets.json`` 与
+            ``CMakeUserPresets.json`` 于同一目录下的并集中，不得存在
+            两个同名的测试预设。不过，测试预设可以与配置、构建、打包或工作流预设同名。
         hidden:
           type: boolean
           description:
@@ -1072,13 +1059,10 @@ properties:
             from inheritance. hidden presets are intended to be used as a base
             for other presets to inherit via the inherits field.
           sphinxDescription: |
-            An optional boolean specifying whether or not a preset should be
-            hidden. If a preset is hidden, it cannot be used in the
-            :ctest-option:`--preset` argument and does not have to have a valid
-            :preset:`testPresets.configurePreset`, even from
-            inheritance. ``hidden`` presets are intended to be used as a base
-            for other presets to inherit via the
-            :preset:`testPresets.inherits` field.
+            一个可选布尔值，指定是否隐藏该预设。如果预设被隐藏，它便不能用于
+            :ctest-option:`--preset` 参数，而且即使通过继承也不必具有有效的
+            :preset:`testPresets.configurePreset`。``hidden`` 预设旨在作为基础，
+            供其他预设通过 :preset:`testPresets.inherits` 字段继承。
         inherits: *preset-inherits
         condition: *condition
         vendor: *preset-vendor
@@ -1234,9 +1218,8 @@ properties:
                 tests in bytes. Equivalent to passing --test-output-size-passed
                 on the command line.
               sphinxDescription: |
-                An optional integer specifying the maximum output for passed
-                tests in bytes. Equivalent to passing
-                :ctest-option:`--test-output-size-passed` on the command line.
+                一个可选整数，以字节为单位指定已通过的测试的最大输出。等价于在命令行上传递
+                :ctest-option:`--test-output-size-passed`。
             maxFailedTestOutputSize:
               type: integer
               description:
@@ -1244,9 +1227,8 @@ properties:
                 tests in bytes. Equivalent to passing --test-output-size-failed
                 on the command line.
               sphinxDescription: |
-                An optional integer specifying the maximum output for failed
-                tests in bytes. Equivalent to passing
-                :ctest-option:`--test-output-size-failed` on the command line.
+                一个可选整数，以字节为单位指定失败的测试的最大输出。等价于在命令行上传递
+                :ctest-option:`--test-output-size-failed`。
             testOutputTruncation:
               since: 5
               type: string
@@ -1261,9 +1243,8 @@ properties:
                 "head".
                 '
               sphinxDescription: |
-                An optional string specifying the test output truncation mode.
-                Equivalent to passing :ctest-option:`--test-output-truncation`
-                on the command line. Must be one of the following values:
+                一个可选字符串，指定测试输出的截断模式。等价于在命令行上传递
+                :ctest-option:`--test-output-truncation`。必须为以下取值之一：
 
                 * ``tail``
 
@@ -1277,17 +1258,15 @@ properties:
                 to output. Equivalent to passing --max-width on the command
                 line.
               sphinxDescription: |
-                An optional integer specifying the maximum width of a test name
-                to output. Equivalent to passing :ctest-option:`--max-width` on
-                the command line.
+                一个可选整数，指定输出的测试名称的最大宽度。等价于在命令行上传递
+                :ctest-option:`--max-width`。
           unevaluatedProperties: false
         filter:
           type: object
           description:
             An optional object specifying how to filter the tests to run.
           sphinxDescription: |
-            An optional object specifying how to filter the tests to run.
-            The object may contain the following fields:
+            一个可选对象，指定如何筛选要运行的测试。该对象可以包含以下字段：
 
             .. include:: presets/filter-properties.rst
           properties:
@@ -1296,8 +1275,7 @@ properties:
               description:
                 An optional object specifying which tests to include.
               sphinxDescription: |
-                An optional object specifying which tests to include.
-                The object may contain the following fields:
+                一个可选对象，指定要包含哪些测试。该对象可以包含以下字段：
 
                 .. include:: presets/include-properties.rst
               properties:
@@ -1307,29 +1285,26 @@ properties:
                     An optional string specifying a regex for test names.
                     Equivalent to passing --tests-regex on the command line.
                   sphinxDescription: |
-                    An optional string specifying a regex for test names.
-                    Equivalent to passing :ctest-option:`--tests-regex` on the
-                    command line. This field supports |macro-expansion|.
+                    一个可选字符串，指定测试名称的正则表达式。等价于在命令行上传递
+                    :ctest-option:`--tests-regex`。此字段支持 |macro-expansion|。
 
-                    See the :ref:`CMake Language Regex Specification` for the
-                    regex syntax.
+                    正则表达式语法参见
+                    :ref:`CMake 语言正则表达式规范 <CMake Language Regex Specification>`。
                 label:
                   type: string
                   description:
                     An optional string specifying a regex for test labels.
                     Equivalent to passing --label-regex on the command line.
                   sphinxDescription: |
-                    An optional string specifying a regex for test labels.
-                    Equivalent to passing :ctest-option:`--label-regex` on the
-                    command line. This field supports |macro-expansion|.
+                    一个可选字符串，指定测试标签的正则表达式。等价于在命令行上传递
+                    :ctest-option:`--label-regex`。此字段支持 |macro-expansion|。
                 useUnion:
                   type: boolean
                   description:
                     An optional boolean. Equivalent to passing --union on the
                     command line.
                   sphinxDescription: |
-                    An optional bool. Equivalent to passing
-                    :ctest-option:`--union` on the command line.
+                    一个可选布尔值。等价于在命令行上传递 :ctest-option:`--union`。
                 index:
                   anyOf:
                     - type: string
@@ -1345,34 +1320,29 @@ properties:
                         start:
                           type: integer
                           description:
-                            An optional integer specifying a test index at
-                            which to start testing.
+                            一个可选整数，指定开始测试的测试索引。
                         end:
                           type: integer
                           description:
-                            An optional integer specifying a test index at
-                            which to stop testing.
+                            一个可选整数，指定停止测试的测试索引。
                         stride:
                           type: integer
                           description:
-                            An optional integer specifying the increment.
+                            一个可选整数，指定步长。
                         specificTests:
                           type: array
                           description:
-                            An optional array of integers specifying specific
-                            test indices to run.
+                            一个可选的整数数组，指定要运行的特定测试索引。
                           items:
                             type: integer
                             description:
                               An integer specifying the test to run by index.
                       unevaluatedProperties: false
                   sphinxDescription: |
-                    An optional object specifying tests to include by test
-                    index. The object may contain the following fields. Can
-                    also be an optional string specifying a file with the
-                    command line syntax for
-                    :ctest-option:`--tests-information`. If specified as a
-                    string, this field supports |macro-expansion|.
+                    一个可选对象，指定按测试索引包含哪些测试。该对象可以包含以下
+                    字段。也可以是一个可选字符串，指定一个内容符合
+                    :ctest-option:`--tests-information` 命令行语法的
+                    文件。若指定为字符串，此字段支持 |macro-expansion|。
 
                     .. include:: presets/index-properties.rst
             exclude:

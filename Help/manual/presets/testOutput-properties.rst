@@ -68,25 +68,22 @@
 .. _`CMakePresets.testPresets.output.maxPassedTestOutputSize`:
 
 ``maxPassedTestOutputSize``
-  An optional integer specifying the maximum output for passed
-  tests in bytes. Equivalent to passing
-  :ctest-option:`--test-output-size-passed` on the command line.
+  一个可选整数，以字节为单位指定已通过的测试的最大输出。等价于在命令行上传递
+  :ctest-option:`--test-output-size-passed`。
 
 .. _`CMakePresets.testPresets.output.maxFailedTestOutputSize`:
 
 ``maxFailedTestOutputSize``
-  An optional integer specifying the maximum output for failed
-  tests in bytes. Equivalent to passing
-  :ctest-option:`--test-output-size-failed` on the command line.
+  一个可选整数，以字节为单位指定失败的测试的最大输出。等价于在命令行上传递
+  :ctest-option:`--test-output-size-failed`。
 
 .. _`CMakePresets.testPresets.output.testOutputTruncation`:
 
 ``testOutputTruncation``
   .. presets-versionadded:: 5
 
-  An optional string specifying the test output truncation mode.
-  Equivalent to passing :ctest-option:`--test-output-truncation`
-  on the command line. Must be one of the following values:
+  一个可选字符串，指定测试输出的截断模式。等价于在命令行上传递
+  :ctest-option:`--test-output-truncation`。必须为以下取值之一：
 
   * ``tail``
 
@@ -97,6 +94,5 @@
 .. _`CMakePresets.testPresets.output.maxTestNameWidth`:
 
 ``maxTestNameWidth``
-  An optional integer specifying the maximum width of a test name
-  to output. Equivalent to passing :ctest-option:`--max-width` on
-  the command line.
+  一个可选整数，指定输出的测试名称的最大宽度。等价于在命令行上传递
+  :ctest-option:`--max-width`。

@@ -4,19 +4,19 @@
 .. _`CMakePresets.testPresets.filter.include.index.start`:
 
 ``start``
-  An optional integer specifying a test index at which to start testing.
+  一个可选整数，指定开始测试的测试索引。
 
 .. _`CMakePresets.testPresets.filter.include.index.end`:
 
 ``end``
-  An optional integer specifying a test index at which to stop testing.
+  一个可选整数，指定停止测试的测试索引。
 
 .. _`CMakePresets.testPresets.filter.include.index.stride`:
 
 ``stride``
-  An optional integer specifying the increment.
+  一个可选整数，指定步长。
 
 .. _`CMakePresets.testPresets.filter.include.index.specificTests`:
 
 ``specificTests``
-  An optional array of integers specifying specific test indices to run.
+  一个可选的整数数组，指定要运行的特定测试索引。
