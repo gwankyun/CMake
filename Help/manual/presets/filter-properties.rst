@@ -11,7 +11,6 @@
 .. _`CMakePresets.testPresets.filter.exclude`:
 
 ``exclude``
-  An optional object specifying which tests to exclude.
-  The object may contain the following fields:
+  一个可选对象，指定要排除哪些测试。该对象可以包含以下字段：
 
   .. include:: presets/exclude-properties.rst

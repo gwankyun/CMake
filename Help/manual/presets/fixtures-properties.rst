@@ -4,24 +4,22 @@
 .. _`CMakePresets.testPresets.filter.exclude.fixtures.any`:
 
 ``any``
-  An optional string specifying a regex for text fixtures
-  to exclude from adding any tests. Equivalent to passing
-  :ctest-option:`--fixture-exclude-any` on the command
-  line. This field supports |macro-expansion|.
+  一个可选字符串，指定测试夹具的正则表达式，匹配的夹具将被排除、不再
+  添加任何测试。等价于在命令行上传递 :ctest-option:`--fixture-exclude-any`。
+  此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.filter.exclude.fixtures.setup`:
 
 ``setup``
-  An optional string specifying a regex for text fixtures
-  to exclude from adding setup tests. Equivalent to
-  passing :ctest-option:`--fixture-exclude-setup` on the
-  command line. This field supports |macro-expansion|.
+  一个可选字符串，指定测试夹具的正则表达式，匹配的夹具将被排除、不再
+  添加设置测试。等价于在命令行上传递
+  :ctest-option:`--fixture-exclude-setup`。此字段支持
+  |macro-expansion|。
 
 .. _`CMakePresets.testPresets.filter.exclude.fixtures.cleanup`:
 
 ``cleanup``
-  An optional string specifying a regex for text fixtures
-  to exclude from adding cleanup tests. Equivalent to
-  passing :ctest-option:`--fixture-exclude-cleanup` on
-  the command line.
-  This field supports |macro-expansion|.
+  一个可选字符串，指定测试夹具的正则表达式，匹配的夹具将被
+  排除、不再添加清理测试。等价于在命令行上传递
+  :ctest-option:`--fixture-exclude-cleanup`。
+  此字段支持 |macro-expansion|。

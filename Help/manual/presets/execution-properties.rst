@@ -4,57 +4,50 @@
 .. _`CMakePresets.testPresets.execution.stopOnFailure`:
 
 ``stopOnFailure``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--stop-on-failure` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--stop-on-failure`。
 
 .. _`CMakePresets.testPresets.execution.enableFailover`:
 
 ``enableFailover``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`-F` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`-F`。
 
 .. _`CMakePresets.testPresets.execution.jobs`:
 
 ``jobs``
-  An optional integer. Equivalent to passing
-  :ctest-option:`--parallel` on the command line. If the value is
-  ``0``, it is equivalent to unbounded parallelism.
+  一个可选整数。等价于在命令行上传递 :ctest-option:`--parallel`。
+  如果值为 ``0``，等价于无限制的并行。
 
-  If set, this field takes precedence over the
-  :envvar:`CTEST_PARALLEL_LEVEL` environment variable,
-  including when that variable is instead set via this test
-  preset's own :preset:`testPresets.environment` field.
+  如果设置了此字段，它将优先于 :envvar:`CTEST_PARALLEL_LEVEL`
+  环境变量——即使该变量是通过本测试预设自己的
+  :preset:`testPresets.environment` 字段设置的，也是如此。
 
   .. presets-versionchanged:: 11
 
-    This field can also be a string, in which case it must be
-    empty, and is equivalent to passing ``--parallel`` with
-    ``<jobs>`` omitted.
+    此字段也可以是字符串，此时它必须为空串，等价于
+    传递 ``--parallel`` 并省略 ``<jobs>``。
 
   .. versionchanged:: 4.3
 
-    This field does not accept negative integer values,
-    regardless of the version in the presets file.
+    无论预设文件中的版本为何，此字段都不再接受负整数值。
 
 .. _`CMakePresets.testPresets.execution.resourceSpecFile`:
 
 ``resourceSpecFile``
-  An optional string. Equivalent to passing
-  :ctest-option:`--resource-spec-file` on the command line. This
-  field supports |macro-expansion|.
+  一个可选字符串。等价于在命令行上传递
+  :ctest-option:`--resource-spec-file`。此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.execution.testLoad`:
 
 ``testLoad``
-  An optional integer. Equivalent to passing
-  :ctest-option:`--test-load` on the command line.
+  一个可选整数。等价于在命令行上传递 :ctest-option:`--test-load`。
 
 .. _`CMakePresets.testPresets.execution.showOnly`:
 
 ``showOnly``
-  An optional string. Equivalent to passing
-  :ctest-option:`--show-only` on the command line. The string
-  must be one of the following values:
+  一个可选字符串。等价于在命令行上传递 :ctest-option:`--show-only`。
+  字符串必须为以下取值之一：
 
   * ``human``
 
@@ -65,65 +58,54 @@
 .. _`CMakePresets.testPresets.execution.repeat`:
 
 ``repeat``
-  An optional object specifying how to repeat tests. Equivalent
-  to passing :ctest-option:`--repeat` on the command line.
-  The object must have the following fields:
+  一个可选对象，指定如何重复运行测试。等价于在命令行上传递
+  :ctest-option:`--repeat`。该对象必须包含以下字段：
 
   .. include:: presets/repeat-properties.rst
 
 .. _`CMakePresets.testPresets.execution.interactiveDebugging`:
 
 ``interactiveDebugging``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--interactive-debug-mode 1` on the command line.
-  If ``false``, equivalent to passing
-  :ctest-option:`--interactive-debug-mode 0` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--interactive-debug-mode 1`；若为 ``false``，
+  等价于传递 :ctest-option:`--interactive-debug-mode 0`。
 
 .. _`CMakePresets.testPresets.execution.scheduleRandom`:
 
 ``scheduleRandom``
-  An optional bool. If ``true``, equivalent to passing
-  :ctest-option:`--schedule-random` on the command line.
+  一个可选布尔值。若为 ``true``，等价于在命令行上传递
+  :ctest-option:`--schedule-random`。
 
 .. _`CMakePresets.testPresets.execution.timeout`:
 
 ``timeout``
-  An optional integer. Equivalent to passing
-  :ctest-option:`--timeout` on the command line.
+  一个可选整数。等价于在命令行上传递 :ctest-option:`--timeout`。
 
 .. _`CMakePresets.testPresets.execution.noTestsAction`:
 
 ``noTestsAction``
-  An optional string specifying the behavior if no tests are
-  found. Must be one of the following values:
+  一个可选字符串，指定未发现任何测试时的行为。必须为以下取值之一：
 
   ``default``
-    Equivalent to not passing any value on the command line.
+    等价于在命令行上不传递任何值。
 
   ``error``
-    Equivalent to passing :ctest-option:`--no-tests=error`
-    on the command line.
+    等价于在命令行上传递 :ctest-option:`--no-tests=error`。
 
   ``ignore``
-    Equivalent to passing :ctest-option:`--no-tests=ignore`
-    on the command line.
+    等价于在命令行上传递 :ctest-option:`--no-tests=ignore`。
 
-  If set, this field is overridden by the
-  :envvar:`CTEST_NO_TESTS_ACTION` environment variable,
-  including when that variable is instead set via this test
-  preset's own :preset:`testPresets.environment` field.
-  See :envvar:`CTEST_NO_TESTS_ACTION` for the full precedence
-  order.
+  如果设置了此字段，它会被 :envvar:`CTEST_NO_TESTS_ACTION`
+  环境变量覆盖——即使该变量是通过本测试预设自己的
+  :preset:`testPresets.environment` 字段设置的，也是如此。
+  完整的优先级顺序参见 :envvar:`CTEST_NO_TESTS_ACTION`。
 
 .. _`CMakePresets.testPresets.execution.testPassthroughArguments`:
 
 ``testPassthroughArguments``
   .. presets-versionadded:: 12
 
-  An optional array of strings. Each element is forwarded as an
-  argument to every test executable, equivalent to passing
-  arguments after :option:`ctest --` on the command line.
+  一个可选的字符串数组。每个元素都会被作为参数转发给每个测试可执行文件，
+  等价于在命令行上传递 :option:`ctest --` 之后的参数。
 
-  When both preset and command-line passthrough arguments are
-  specified, preset arguments appear first, followed by
-  command-line arguments.
+  当预设的透传参数与命令行透传参数同时被指定时，预设参数在前，命令行参数在后。

@@ -3444,7 +3444,7 @@
     },
     "testPresets.execution.repeat.count@v2..": {
       "type": "integer",
-      "description": "A required integer."
+      "description": "一个必需整数。"
     },
     "testPresets.execution.interactiveDebugging@v2..": {
       "type": "boolean",

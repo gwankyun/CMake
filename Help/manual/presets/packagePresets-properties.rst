@@ -4,23 +4,18 @@
 .. _`CMakePresets.packagePresets.name`:
 
 ``name``
-  A required string representing the machine-friendly name of the
-  preset. This identifier is used in the :option:`cpack --preset`
-  option. There must not be two package presets in the union of
-  ``CMakePresets.json`` and ``CMakeUserPresets.json`` in the same
-  directory with the same name. However, a package preset may have
-  the same name as a configure, build, test, or workflow preset.
+  一个必需字符串，表示该预设便于机器处理的名称。此标识符用于
+  :option:`cpack --preset` 选项。在 ``CMakePresets.json`` 与
+  ``CMakeUserPresets.json`` 于同一目录下的并集中，不得存在两个同名的打包预设。
+  不过，打包预设可以与配置、构建、测试或工作流预设同名。
 
 .. _`CMakePresets.packagePresets.hidden`:
 
 ``hidden``
-  An optional boolean specifying whether or not a preset should be
-  hidden. If a preset is hidden, it cannot be used in the
-  :cpack-option:`--preset` argument and does not have to have a valid
-  :preset:`packagePresets.configurePreset`, even from
-  inheritance. ``hidden`` presets are intended to be used as a base
-  for other presets to inherit via the
-  :preset:`packagePresets.inherits` field.
+  一个可选布尔值，指定是否隐藏该预设。如果预设被隐藏，它便不能用于
+  :cpack-option:`--preset` 参数，而且即使通过继承也不必具有有效的
+  :preset:`packagePresets.configurePreset`。``hidden`` 预设旨在作为基础，
+  供其他预设通过 :preset:`packagePresets.inherits` 字段继承。
 
 .. _`CMakePresets.packagePresets.inherits`:
 

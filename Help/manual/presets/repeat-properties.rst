@@ -4,7 +4,7 @@
 .. _`CMakePresets.testPresets.execution.repeat.mode`:
 
 ``mode``
-  A required string. Must be one of the following values:
+  一个必需字符串。必须为以下取值之一：
 
   * ``until-fail``
 
@@ -15,4 +15,4 @@
 .. _`CMakePresets.testPresets.execution.repeat.count`:
 
 ``count``
-  A required integer.
+  一个必需整数。

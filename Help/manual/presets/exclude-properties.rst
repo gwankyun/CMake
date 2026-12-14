@@ -4,22 +4,19 @@
 .. _`CMakePresets.testPresets.filter.exclude.name`:
 
 ``name``
-  An optional string specifying a regex for test names.
-  Equivalent to passing :ctest-option:`--exclude-regex` on
-  the command line. This field supports |macro-expansion|.
+  一个可选字符串，指定测试名称的正则表达式。等价于在命令行上传递
+  :ctest-option:`--exclude-regex`。此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.filter.exclude.label`:
 
 ``label``
-  An optional string specifying a regex for test labels.
-  Equivalent to passing :ctest-option:`--label-exclude` on
-  the command line. This field supports |macro-expansion|.
+  一个可选字符串，指定测试标签的正则表达式。等价于在命令行上传递
+  :ctest-option:`--label-exclude`。此字段支持 |macro-expansion|。
 
 .. _`CMakePresets.testPresets.filter.exclude.fixtures`:
 
 ``fixtures``
-  An optional object specifying which fixtures to exclude
-  from adding tests. The object may contain the following
-  fields:
+  一个可选对象，指定要排除哪些夹具、不再为其添加测试。该对象
+  可以包含以下字段：
 
   .. include:: presets/fixtures-properties.rst

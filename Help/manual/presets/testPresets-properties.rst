@@ -111,7 +111,6 @@
 .. _`CMakePresets.testPresets.execution`:
 
 ``execution``
-  An optional object specifying options for test execution.
-  The object may contain the following fields:
+  一个可选对象，指定测试执行的选项。该对象可以包含以下字段：
 
   .. include:: presets/execution-properties.rst
