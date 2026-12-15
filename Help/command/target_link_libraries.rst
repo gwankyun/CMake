@@ -57,7 +57,7 @@ target_link_libraries
   .. versionadded:: 3.28
 
     在苹果平台上，库文件可能指向一个\ ``.xcframework``\ 文件夹。如果是，目标将获得所选库的\
-    ``Headers``\ 目录作为使用要求。
+    ``Headers``\ 目录作为使用需求。
 
   .. versionadded:: 3.8
     在VS 2010及更高版本的\ :ref:`Visual Studio Generators`\ 上，以\ ``.targets``\
@@ -266,7 +266,7 @@ then this mode also appends libraries to the
 ``a3``\ 和\ ``b3``\ 库。\ ``main3.c``\ 编译时\ *没有*\ 考虑\ ``obj3``\ 的使用需求，\
 例如\ ``-DOBJ3``。
 
-这种方法可以根据使用要求在链接行中实现目标文件的传递包含。继续上面的例子，代码
+这种方法可以根据使用需求在链接行中实现目标文件的传递包含。继续上面的例子，代码
 
 .. code-block:: cmake
 

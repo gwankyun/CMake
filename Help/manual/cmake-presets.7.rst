@@ -177,28 +177,28 @@ CMake 预设文件可以通过 :preset:`include` 字段包含其他文件。\
     指示条件比较两个字符串，看它们是否相等（或不相等）。条件对象将具有以下附加字段：
 
     ``lhs``
-      第一个要比较的字符串。该字段支持宏扩展。
+      第一个要比较的字符串。该字段支持宏展开。
 
     ``rhs``
-      第二个要比较的字符串。该字段支持宏扩展。
+      第二个要比较的字符串。该字段支持宏展开。
 
   ``"inList"``, ``"notInList"``
     指示该条件在字符串列表中搜索字符串。条件对象将具有以下附加字段：
 
     ``string``
-      需要搜索的字符串。该字段支持宏扩展。
+      需要搜索的字符串。该字段支持宏展开。
 
     ``list``
-      需要搜索的字符串数组。该字段支持宏扩展，并使用短路求值。
+      需要搜索的字符串数组。该字段支持宏展开，并使用短路求值。
 
   ``"matches"``, ``"notMatches"``
     表示该条件在字符串中搜索正则表达式。条件对象将具有以下附加字段：
 
     ``string``
-      需要搜索的字符串。该字段支持宏扩展。
+      需要搜索的字符串。该字段支持宏展开。
 
     ``regex``
-      需要搜索的正则表达式。该字段支持宏扩展。
+      需要搜索的正则表达式。该字段支持宏展开。
 
   ``"anyOf"``, ``"allOf"``
 
@@ -215,18 +215,15 @@ CMake 预设文件可以通过 :preset:`include` 字段包含其他文件。\
 
 .. _`CMakePresets macro-expansion`:
 
-宏扩展
+宏展开
 ^^^^^^^^^^^^^^^
 
-As mentioned above, some fields support macro expansion. Macros are
-recognized in the form ``$<macro-namespace>{<macro-name>}``.
+如前文所述，部分字段支持宏展开。宏的识别形式为 ``$<macro-namespace>{<macro-name>}``。
 
-In general, macros are evaluated in the context of the preset being used, even
-if the macro is in a field that was inherited from another preset. For example,
-if the ``Base`` preset sets variable ``PRESET_NAME`` to ``${presetName}``, and
-the ``Derived`` preset inherits from ``Base``, ``PRESET_NAME`` will be set to
-``Derived``. The ``${fileDir}`` macro as of preset version ``12`` is an
-exception to this rule.
+通常，宏在使用它的预设的上下文中求值，即使该宏位于从其他预设继承来的字段中也是如此。例如，
+若 ``Base`` 预设将变量 ``PRESET_NAME`` 设置为 ``${presetName}``，而 ``Derived`` 预设
+继承自 ``Base``，则 ``PRESET_NAME`` 会被设置为 ``Derived``。 ``${fileDir}`` 宏自预设版本
+``12`` 起是此规则的一个例外。
 
 在宏名称的末尾不加上右括号是错误的。例如，\ ``${sourceDir``\ 无效。美元符号（\ ``$``\ ）\
 后面跟一个可能的命名空间的左花括号（\ ``{``\ ）以外的任何东西都会被解释为字面的美元符号。
@@ -251,14 +248,12 @@ exception to this rule.
 ``${configurePresetName}``
   .. presets-versionadded:: 13
 
-  Name of the configure preset associated with the preset being evaluated.
-  For configure presets, this is equivalent to ``${presetName}``. For build,
-  test, and package presets, this is the name specified by the
-  ``configurePreset`` field.
+  与被求值的预设相关联的配置预设的名称。对配置预设而言，它等价于 ``${presetName}``。
+  对构建、测试和打包预设而言，它是 ``configurePreset`` 字段所指定的名称。
 
-  This macro is not available for workflow presets.
+  此宏对工作流预设不可用。
 
-  This is a preset-specific macro.
+  这是一个预设专属宏。
 
 ``${generator}``
   在预设的\ ``generator``\ 字段中指定的生成器。对于构建和测试预设，这将计算为\
@@ -272,8 +267,7 @@ exception to this rule.
 ``${hostSystemName}``
   .. presets-versionadded:: 3
 
-  The name of the host operating system. Contains the same value as
-  :variable:`CMAKE_HOST_SYSTEM_NAME`.
+  主机操作系统的名称。与 :variable:`CMAKE_HOST_SYSTEM_NAME` 包含相同的值。
 
 .. _`CMakePresets fileDir`:
 .. |CMakePresets fileDir| replace:: ``${fileDir}``
@@ -281,37 +275,30 @@ exception to this rule.
 ``${fileDir}``
   .. presets-versionadded:: 4
 
-  Path to the directory containing the presets file which defines the preset
-  being used.
+  包含定义当前所用预设的预设文件的目录路径。
 
   .. presets-versionchanged:: 12
 
-    This macro *always* expands to the directory of the current presets file
-    containing the macro, regardless of the preset being used.
+    无论使用的是哪个预设，此宏 *总是* 展开为包含该宏的当前预设文件所在的目录。
 
-    For example, consider the following scenario.
+    例如，考虑以下场景。
 
-    * ``/path/to/CMakePresets.json`` includes
-      ``/path/to/subdir/CMakePresets.json``.
-    * ``/path/to/subdir/CMakePresets.json`` defines preset ``Base``, which
-      sets variable ``MY_DIR`` to ``${fileDir}``.
-    * ``/path/to/CMakePresets.json`` defines preset ``Derived``, and
-      ``Derived`` inherits from ``Base``.
+    * ``/path/to/CMakePresets.json`` 包含了 ``/path/to/subdir/CMakePresets.json``。
+    * ``/path/to/subdir/CMakePresets.json`` 定义了预设 ``Base``，
+      它将变量 ``MY_DIR`` 设置为 ``${fileDir}``。
+    * ``/path/to/CMakePresets.json`` 定义了预设 ``Derived``，且
+      ``Derived`` 继承自 ``Base``。
 
-    Under preset versions ``4``-``11``, ``MY_DIR`` will be set to ``/path/to/``
-    when using the ``Derived`` preset, and ``/path/to/subdir/`` when using the
-    ``Base`` preset.
+    在预设版本 ``4``–``11`` 下，使用 ``Derived`` 预设时， ``MY_DIR`` 会被设置为
+    ``/path/to/``，而使用 ``Base`` 预设时则为 ``/path/to/subdir/``。
 
-    When ``/path/to/subdir/CMakePresets.json`` specifies version ``12`` or
-    above, ``MY_DIR`` will always be set to ``/path/to/subdir/``, regardless of
-    the preset being used.
+    当 ``/path/to/subdir/CMakePresets.json`` 声明的版本为 ``12`` 或更高时，
+    无论使用哪个预设， ``MY_DIR`` 总是会被设置为 ``/path/to/subdir/``。
 
     .. note::
 
-      Since the ``${fileDir}`` macro in version 12 is expanded in the context
-      of the current presets file, it is the version of the current file, rather
-      than the version of the root file containing the preset being used, which
-      dictates this behavior.
+      由于版本 12 的 ``${fileDir}`` 宏是在当前预设文件的上下文中展开的，因此决定这一行为的
+      是当前文件的版本，而不是包含被使用预设的根文件的版本。
 
 ``${dollar}``
   字面上的美元符号（\ ``$``\ ）。
@@ -354,8 +341,8 @@ exception to this rule.
 版本
 ========
 
-The JSON schema of CMake presets files follows a version scheme where new
-versions are added and allowed in newer versions of CMake.
+CMake presets 文件的 JSON schema 遵循这样的版本方案：新的schema）版本会随更新的
+CMake 版本引入并获准使用。
 
 以下列出了支持的版本以及它们在哪个CMake版本中添加，同时提供了新特性和变更的摘要。
 
@@ -378,16 +365,14 @@ versions are added and allowed in newer versions of CMake.
       |condition|\ 对象。
     * 对\ |configure-preset|\ 的更改
 
-      * The :preset:`configurePresets.installDir` field was added.
-      * The :preset:`configurePresets.toolchainFile` field was added.
-      * The :preset:`configurePresets.binaryDir` field is now optional.
-      * The :preset:`configurePresets.generator` field is now optional.
+      * 新增了 :preset:`configurePresets.installDir` 字段。
+      * 新增了 :preset:`configurePresets.toolchainFile` 字段。
+      * :preset:`configurePresets.binaryDir` 字段现在是可选的。
+      * :preset:`configurePresets.generator` 字段现在是可选的
 
+    * 对 |macro-expansion| 的变更
 
-      * The |CMakePresets hostSystemName|_ macro was
-        added.
-
-      * 添加了\ `${hostSystemName} <CMakePresets hostSystemName_>`_\ 宏。
+      * 新增了 |CMakePresets hostSystemName|_ 宏。
 
   ``4``
     .. versionadded:: 3.23
@@ -396,11 +381,11 @@ versions are added and allowed in newer versions of CMake.
       中包含其他JSON文件。
     * 对\ |build-preset|\ 的更改
 
-      * The :preset:`buildPresets.resolvePackageReferences` field was added.
+      * 新增了 :preset:`buildPresets.resolvePackageReferences` 字段。
 
     * 对\ |macro-expansion|\ 的更改
 
-      * The |CMakePresets fileDir|_ macro was added.
+      * 新增了 |CMakePresets fileDir|_ 宏。
 
   ``5``
     .. versionadded:: 3.24
@@ -412,7 +397,7 @@ versions are added and allowed in newer versions of CMake.
 
     * 对\ |macro-expansion|\ 的更改
 
-      * The |CMakePresets pathListSep|_ macro was added.
+      * 新增了 |CMakePresets pathListSep|_ 宏。
 
   ``6``
     .. versionadded:: 3.25
@@ -467,45 +452,45 @@ versions are added and allowed in newer versions of CMake.
   ``12``
     .. versionadded:: 4.4
 
-    * Changes to `Configure Presets <Configure Preset_>`_:
+    * 对 `配置预设 <Configure Preset_>`_ 的变更：
 
-      * The ``dev`` field is renamed to ``author`` in
-        :preset:`configurePresets.warnings` and
-        :preset:`configurePresets.errors`.
+      * ``dev`` 字段在 :preset:`configurePresets.warnings` 和
+        :preset:`configurePresets.errors` 中更名为 ``author``。
 
-      * The ``uninitialized`` and ``unusedCli`` fields were added to
-        :preset:`configurePresets.errors`.
+      * 向 :preset:`configurePresets.errors` 新增了 ``uninitialized``
+        和 ``unusedCli`` 字段。
 
-      * The ``installAbsoluteDestination`` field was added to
-        :preset:`configurePresets.warnings` and
-        :preset:`configurePresets.errors`.
+      * 向 :preset:`configurePresets.warnings` 和
+        :preset:`configurePresets.errors` 新增了
+        ``installAbsoluteDestination`` 字段。
 
-    * Changes to |macro-expansion|:
+    * 对 |macro-expansion| 的变更：
       
-      * The |CMakePresets fileDir|_ macro now always expands to the directory
-        of presets file containing the ``${fileDir}`` macro, regardless of
-        whether it is inherited by another preset in a different directory.
+      * |CMakePresets fileDir|_ 宏现在总是展开为包含 ``${fileDir}``
+        宏的预设文件所在的目录，无论它是否被位于其他目录中的预设所继承。
 
-    * Changes to `Test Presets <Test Preset_>`_
+    * 对 `测试预设 <Test Preset_>`_ 的变更
 
-      * The :preset:`testPresets.execution.testPassthroughArguments` field was
-        added to forward arguments to test executables.
+      * 新增了 :preset:`testPresets.execution.testPassthroughArguments`
+        字段，用于将参数转发给测试可执行文件。
 
   ``13``
     .. versionadded:: 4.5
 
-    * Changes to `Configure Presets <Configure Preset_>`_:
+    * 对 `配置预设 <Configure Preset_>`_ 的变更：
 
-      * The ``strict`` and ``nonTargetDirective`` fields were added to
-        :preset:`configurePresets.warnings` and
-        :preset:`configurePresets.errors`.
+      * 向 :preset:`configurePresets.warnings` 和
+        :preset:`configurePresets.errors` 新增了 ``strict`` 和
+        ``nonTargetDirective`` 字段。
 
-    * Changes to `宏扩展`_
+    * 对 `宏展开`_ 的变更
 
-      * The ``${configurePresetName}`` macro was added.
+      * 新增了 ``${configurePresetName}`` 宏。
 
-Schema
-======
+.. _`CMakePresets Schema`:
 
-:download:`此文件 </manual/presets/schema.json>`\ 为\ CMake presets file\
-格式提供了一个机器可读的JSON模式。
+结构定义
+========
+
+:download:`此文件 </manual/presets/schema.json>` 为 CMake 预设文件
+格式提供了一个机器可读的JSON结构定义。

@@ -3713,7 +3713,7 @@
     },
     "packagePresets.generators@v6..": {
       "type": "array",
-      "description": "An optional array of strings representing generators for CPack to use.",
+      "description": "一个可选的字符串数组，表示供 CPack 使用的生成器。",
       "items": {
         "type": "string",
         "description": "An optional string representing the name of a CPack generator to use."
@@ -3721,7 +3721,7 @@
     },
     "packagePresets.configurations@v6..": {
       "type": "array",
-      "description": "An optional array of strings representing build configurations for CPack to package.",
+      "description": "一个可选的字符串数组，表示供 CPack 打包的构建配置。",
       "items": {
         "type": "string",
         "description": "An optional string representing the name of a configuration to package."
@@ -3741,7 +3741,7 @@
     },
     "packagePresets.configFile@v6..": {
       "type": "string",
-      "description": "An optional string representing the config file for CPack to use."
+      "description": "一个可选字符串，表示供 CPack 使用的配置文件。"
     },
     "packagePresets.output@v6..v9": {
       "type": "object",
@@ -3782,19 +3782,19 @@
     },
     "packagePresets.packageName@v6..": {
       "type": "string",
-      "description": "An optional string representing the package name."
+      "description": "一个可选字符串，表示包名称。"
     },
     "packagePresets.packageVersion@v6..": {
       "type": "string",
-      "description": "An optional string representing the package version."
+      "description": "一个可选字符串，表示包版本。"
     },
     "packagePresets.packageDirectory@v6..": {
       "type": "string",
-      "description": "An optional string representing the directory in which to place the package."
+      "description": "一个可选字符串，表示放置包的目录。"
     },
     "packagePresets.vendorName@v6..": {
       "type": "string",
-      "description": "An optional string representing the vendor name."
+      "description": "一个可选字符串，表示供应商名称。"
     },
     "workflowPresets@v6..v9": {
       "type": "array",
@@ -3926,7 +3926,7 @@
     "workflowPresets.steps.name@v6..": {
       "type": "string",
       "minLength": 1,
-      "description": "A required string representing the name of the configure, build, test, or package preset to run as this workflow step."
+      "description": "一个必需字符串，表示要作为本工作流步骤运行的配置、构建、 测试或打包预设的名称。"
     },
     "condition[1].type@v3..": {
       "type": "string",

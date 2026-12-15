@@ -43,7 +43,7 @@ target_include_directories
 :variable:`CMAKE_CURRENT_SOURCE_DIR`\ ），并在存储到相关的目标属性之前转换为绝对路径。\
 如果路径以生成器表达式开始，它将始终被假定为绝对路径（下面有一个例外），并且将不加修改地使用。
 
-包括构建树和安装树之间的目录使用要求通常不同。\ :genex:`BUILD_INTERFACE`\ 和\
+包括构建树和安装树之间的目录使用需求通常不同。\ :genex:`BUILD_INTERFACE`\ 和\
 :genex:`INSTALL_INTERFACE`\ 生成器表达式可用于根据使用位置描述单独的使用需求。\
 :genex:`INSTALL_INTERFACE`\ 表达式中允许使用相对路径，并将其解释为相对于安装前缀。\
 :genex:`BUILD_INTERFACE`\ 表达式中不应该使用相对路径，因为它们不会被转换为绝对路径。例如：

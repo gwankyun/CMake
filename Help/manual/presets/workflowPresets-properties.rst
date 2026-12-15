@@ -4,13 +4,11 @@
 .. _`CMakePresets.workflowPresets.name`:
 
 ``name``
-  A required string representing the machine-friendly name of the
-  preset. This identifier is used in the
+  一个必需字符串，表示该预设便于机器处理的名称。此标识符用于
   :option:`cmake --workflow --preset <cmake--workflow --preset>`
-  option. There must not be two workflow presets in the union of
-  ``CMakePresets.json`` and ``CMakeUserPresets.json`` in the same
-  directory with the same name. However, a workflow preset may have
-  the same name as a configure, build, test, or package preset.
+  选项。在 ``CMakePresets.json`` 与 ``CMakeUserPresets.json``
+  于同一目录下的并集中，不得存在两个同名的工作流预设。
+  不过，工作流预设可以与配置、构建、测试或包预设同名。
 
 .. _`CMakePresets.workflowPresets.vendor`:
 
@@ -32,10 +30,8 @@
 .. _`CMakePresets.workflowPresets.steps`:
 
 ``steps``
-  A required array of objects describing the steps of the workflow.
-  The first step must be a configure preset, and all subsequent steps
-  must be non-configure presets whose ``configurePreset`` field
-  matches the starting configure preset. Each object may contain the
-  following fields:
+  一个必需的对象数组，描述工作流的各个步骤。第一个步骤必须是配置预设，其后的所有
+  步骤必须是非配置预设，且它们的 ``configurePreset`` 字段要与起始的配置预设相匹配。
+  每个对象可以包含以下字段：
 
   .. include:: presets/steps-properties.rst

@@ -4,11 +4,10 @@
 .. _`CMakePresets.workflowPresets.steps.type`:
 
 ``type``
-  A required string. The first step must be ``configure``.
-  Subsequent steps must be either ``build``, ``test``, or
-  ``package``.
+  一个必需字符串。第一个步骤必须为 ``configure``。后续步骤必须
+  为 ``build``、``test`` 或 ``package`` 之一。
 
 .. _`CMakePresets.workflowPresets.steps.name`:
 
 ``name``
-  A required string representing the name of the configure, build, test, or package preset to run as this workflow step.
+  一个必需字符串，表示要作为本工作流步骤运行的配置、构建、 测试或打包预设的名称。

@@ -208,7 +208,7 @@ CMake在何处安装这些目标。
   :end-before: # install header file
 
 这里，``EXPORT``\ 选项告诉CMake创建一个名为\ ``MathFunctionsTargets``\ 的导出。生成的\
-:prop_tgt:`IMPORTED`\ 目标设置了适当的属性来定义它们的\ :ref:`使用要求 <Target Usage Requirements>`，\
+:prop_tgt:`IMPORTED`\ 目标设置了适当的属性来定义它们的\ :ref:`使用需求 <Target Usage Requirements>`，\
 例如\ :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES`、\ :prop_tgt:`INTERFACE_COMPILE_DEFINITIONS`\
 和其他相关的内置\ ``INTERFACE_``\ 属性。在\ :prop_tgt:`COMPATIBLE_INTERFACE_STRING`\
 中列出的用户定义属性的\ ``INTERFACE``\ 变体和其他\ :ref:`Compatible Interface Properties`\

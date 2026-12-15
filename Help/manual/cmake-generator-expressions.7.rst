@@ -2116,7 +2116,7 @@ Shell路径
   ``...``\ 的内容，除了从\ :ref:`传递编译属性 <Transitive Compile Properties>`\ 收集\
   使用需求时，在这种情况下，它是空字符串。这用于\ :prop_tgt:`INTERFACE_LINK_LIBRARIES`\
   目标属性中，通常通过\ :command:`target_link_libraries`\ 命令填充，以指定私有链接依赖\
-  关系，而不需要其他使用要求。例如包含目录或编译选项。
+  关系，而不需要其他使用需求。例如包含目录或编译选项。
 
   .. versionadded:: 3.24
     ``LINK_ONLY``\ 也可以在\ :prop_tgt:`LINK_LIBRARIES`\ 目标属性中使用。参见策略\
@@ -2566,7 +2566,7 @@ Shell路径
   请注意，\ ``tgt``\ 并没有作为计算该表达式的目标的依赖项添加。
 
   .. versionchanged:: 3.26
-    当在评估\ :ref:`目标使用要求 <Target Usage Requirements>`\ 期间遇到时，通常是在\
+    当在评估\ :ref:`目标使用需求 <Target Usage Requirements>`\ 期间遇到时，通常是在\
     ``INTERFACE_*``\ 目标属性中，在指定需求的目标的目录中查找\ ``tgt``\ 名称，而不是在\
     计算表达式的消费目标的目录中。
 
@@ -2579,14 +2579,14 @@ Shell路径
   :target: TARGET_PROPERTY:prop
 
   属性\ ``prop``\ 在表达式被求值的目标上的值，如果未设置该属性，则为空。注意，对于\
-  :ref:`目标使用要求 <Target Usage Requirements>`\ 中的生成器表达式，这是消费目标，而\
+  :ref:`目标使用需求 <Target Usage Requirements>`\ 中的生成器表达式，这是消费目标，而\
   不是指定需求的目标。
 
 这些表达式对某些属性有特殊的求值规则：
 
 :ref:`目标构建规范属性 <Target Build Specification>`
   这些值是一个\ :ref:`分号分隔列表 <CMake Language Lists>`，表示目标本身上的值与目标的\
-  相应\ :ref:`目标使用要求 <Target Usage Requirements>`\ 的值的并集，这些值由目标的\
+  相应\ :ref:`目标使用需求 <Target Usage Requirements>`\ 的值的并集，这些值由目标的\
   :prop_tgt:`LINK_LIBRARIES`\ 命名：
 
   * 对于\ :ref:`目标编译属性 <Transitive Compile Properties>`，对相应使用需求的评估\
@@ -2602,7 +2602,7 @@ Shell路径
     :prop_tgt:`LINK_LIBRARIES`\ 属性本身的计算现在具有传递性。\
     请参阅策略\ :policy:`CMP0189`。
 
-:ref:`目标使用要求属性 <Target Usage Requirements>`
+:ref:`目标使用需求属性 <Target Usage Requirements>`
   这些属性计算结果为一个\ :ref:`以分号分隔的列表 <CMake Language Lists>`，\
   表示目标自身该属性的值，与由目标的\ :prop_tgt:`INTERFACE_LINK_LIBRARIES`\
   所指定的目标上相同属性值的并集。

@@ -237,11 +237,11 @@ CMake会生成构建规则，将源文件编译为目标文件。
 但是，对象列表可以通过\ :command:`add_custom_command(OUTPUT)`\ 或\
 :command:`file(GENERATE)`\ 使用\ ``$<TARGET_OBJECTS:objlib>``。
 
-构建规范和使用要求
+构建规范和使用需求
 ==========================================
 
 目标根据它们自己的\ `构建规范 <Target Build Specification_>`_，结合从它们的链接依赖项\
-传播的\ `使用要求 <Target Usage Requirements_>`_\ 来构建。两者都可以使用特定于目标的\
+传播的\ `使用需求 <Target Usage Requirements_>`_\ 来构建。两者都可以使用特定于目标的\
 `命令 <目标命令_>`_\ 来指定。
 
 例如：
@@ -262,7 +262,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
 
   add_executable(consumer consumer.cpp)
 
-  # 将 'consumer' 链接到 'archive'。这同时会消费它的使用要求，
+  # 将 'consumer' 链接到 'archive'。这同时会消费它的使用需求，
   # 因此 'consumer.cpp' 会使用 '-DUSING_ARCHIVE_LIB' 编译。
   target_link_libraries(consumer archive)
 
@@ -272,7 +272,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
 
 特定于目标的命令填充\ `二进制目标`_\ 的\ `构建规范 <Target Build Specification_>`_\
 以及\ `二进制目标`_、\ `接口库 <Interface Libraries>`_\ 和\
-`导入目标 <Imported Targets>`_\ 的\ `使用要求 <Target Usage Requirements_>`_。
+`导入目标 <Imported Targets>`_\ 的\ `使用需求 <Target Usage Requirements_>`_。
 
 .. _`Target Command Scope`:
 
@@ -318,7 +318,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
 
 :command:`target_include_directories`
   填充\ :prop_tgt:`INCLUDE_DIRECTORIES`\ 构建规范和\
-  :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES`\ 使用要求属性。使用\ ``SYSTEM``\ 选项，\
+  :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES`\ 使用需求属性。使用\ ``SYSTEM``\ 选项，\
   它还填充\ :prop_tgt:`INTERFACE_SYSTEM_INCLUDE_DIRECTORIES`\ 的使用需求。
 
   为方便起见，可以启用\ :variable:`CMAKE_INCLUDE_CURRENT_DIR`\ 变量来在所有目标上添加\
@@ -334,13 +334,13 @@ CMake会生成构建规则，将源文件编译为目标文件。
   它还支持指定\ :ref:`File Sets`，这可以添加C++模块源和未列在\ ``SOURCES``\ 和\
   ``INTERFACE_SOURCES``\ 属性中的头。文件集也可以用包含头文件的include目录来填充\
   :prop_tgt:`INCLUDE_DIRECTORIES`\ 构建规范和\
-  :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES`\ 使用要求属性。
+  :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES`\ 使用需求属性。
 
 :command:`target_precompile_headers`
   .. versionadded:: 3.16
 
   填充\ :prop_tgt:`PRECOMPILE_HEADERS`\ 构建规范和\
-  :prop_tgt:`INTERFACE_PRECOMPILE_HEADERS`\ 使用要求属性。
+  :prop_tgt:`INTERFACE_PRECOMPILE_HEADERS`\ 使用需求属性。
 
 :command:`target_link_libraries`
   填充\ :prop_tgt:`LINK_LIBRARIES`\ 构建规范和\
@@ -353,13 +353,13 @@ CMake会生成构建规则，将源文件编译为目标文件。
   .. versionadded:: 3.13
 
   填充\ :prop_tgt:`LINK_DIRECTORIES`\ 构建规范和\ :prop_tgt:`INTERFACE_LINK_DIRECTORIES`\
-  使用要求属性。
+  使用需求属性。
 
 :command:`target_link_options`
   .. versionadded:: 3.13
 
   填充\ :prop_tgt:`LINK_OPTIONS`\ 构建规范和\ :prop_tgt:`INTERFACE_LINK_OPTIONS`\
-  使用要求属性。
+  使用需求属性。
 
 .. _`File Sets`:
 
@@ -671,7 +671,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
     PRIVATE serialization
   )
 
-使用要求是通过从依赖项中读取目标属性的\ ``INTERFACE_``\ 变量并将值附加到操作数的非\
+使用需求是通过从依赖项中读取目标属性的\ ``INTERFACE_``\ 变量并将值附加到操作数的非\
 ``INTERFACE_``\ 变量来传播的。例如，读取依赖关系的\
 :prop_tgt:`INTERFACE_INCLUDE_DIRECTORIES`\ 并将其附加到操作数的\
 :prop_tgt:`INCLUDE_DIRECTORIES`\ 中。如果顺序是相关的且被维护，并且\
@@ -687,7 +687,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
   target_include_directories(myExe
     PRIVATE $<TARGET_PROPERTY:lib3,INTERFACE_INCLUDE_DIRECTORIES>)
 
-请注意，在指定将使用\ :command:`install(EXPORT)`\ 命令导出以进行安装的目标的使用要求时，\
+请注意，在指定将使用\ :command:`install(EXPORT)`\ 命令导出以进行安装的目标的使用需求时，\
 必须格外小心。有关更多信息，请参阅\ :ref:`Creating Packages`。
 
 .. _`Transitive Compile Properties`:
@@ -841,7 +841,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
 
 一些目标属性需要在目标和每个依赖项的接口之间兼容。例如，\
 :prop_tgt:`POSITION_INDEPENDENT_CODE`\ 目标属性可以指定一个布尔值，表示目标是否应该被\
-编译为位置无关的代码，这具有特定于平台的结果。目标还可以指定使用要求\
+编译为位置无关的代码，这具有特定于平台的结果。目标还可以指定使用需求\
 :prop_tgt:`INTERFACE_POSITION_INDEPENDENT_CODE`\ 来通知消费者必须被编译为位置无关代码。
 
 .. code-block:: cmake
@@ -1010,7 +1010,7 @@ CMake会生成构建规则，将源文件编译为目标文件。
 在本例中，将使用\ ``-DCONTAINER_SIZE=200``\ 编译\ ``exe1``\ 源文件。
 
 一元\ ``TARGET_PROPERTY``\ 生成器表达式和\ ``TARGET_POLICY``\ 生成器表达式是在消费目\
-标上下文中计算的。这意味着使用要求规范可以根据使用者的不同进行评估：
+标上下文中计算的。这意味着使用需求规范可以根据使用者的不同进行评估：
 
 .. code-block:: cmake
 
@@ -1072,10 +1072,10 @@ CMake会生成构建规则，将源文件编译为目标文件。
 
 .. _`Include Directories and Usage Requirements`:
 
-包含目录和使用要求
+包含目录和使用需求
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-包含目录在作为使用要求指定和与生成器表达式一起使用时需要一些特殊考虑。\
+包含目录在作为使用需求指定和与生成器表达式一起使用时需要一些特殊考虑。\
 :command:`target_include_directories`\ 命令可以接受相对包含目录和绝对包含目录：
 
 .. code-block:: cmake
@@ -1431,7 +1431,7 @@ CMake提供了与包含目录使用需求相关的两个便捷API。\
 
 ``INTERFACE``\ 库目标不会编译源代码，也不会在磁盘上生成库工件，因此它没有\ :prop_tgt:`LOCATION`。
 
-它可以指定\ `使用要求 <Target Usage Requirements_>`_、\
+它可以指定\ `使用需求 <Target Usage Requirements_>`_、\
 `兼容接口属性 <Compatible Interface Properties_>`_ 和\
 `自定义传递属性 <Custom Transitive Properties_>`_。\
 只有\ :command:`target_include_directories`、:command:`target_compile_definitions`、\
@@ -1460,7 +1460,7 @@ CMake提供了与包含目录使用需求相关的两个便捷API。\
   target_link_libraries(exe1 Eigen)
 
 当我们在这里指定\ ``FILE_SET``\ 时，我们定义的\ ``BASE_DIRS``\ 自动成为\ ``Eigen``\
-目标使用要求中的包含目录。来自此目标的使用需求在编译时被消耗和使用，但它对链接没有影响。
+目标使用需求中的包含目录。来自此目标的使用需求在编译时被消耗和使用，但它对链接没有影响。
 
 另一个用例是对使用需求采用完全以目标为中心的设计：
 
@@ -1501,7 +1501,7 @@ CMake提供了与包含目录使用需求相关的两个便捷API。\
   )
 
 此处，头文件集中定义的头文件被安装到\ ``include/Eigen``。\
-安装目标目录会自动成为一个包含目录，该目录是使用者的使用要求。
+安装目标目录会自动成为一个包含目录，该目录是使用者的使用需求。
 
 接口库上允许的属性
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1512,7 +1512,7 @@ CMake提供了与包含目录使用需求相关的两个便捷API。\
 在CMake 3.19之前，接口库只允许设置或读取有限名称集合的目标属性：
 
 * 以\ ``INTERFACE_``\ 前缀命名的属性，无论是内置的\
-  `使用要求 <Target Usage Requirements_>`_，还是自定义名称。
+  `使用需求 <Target Usage Requirements_>`_，还是自定义名称。
 
 * 以\ ``COMPATIBLE_INTERFACE_``\ 前缀命名的内置属性（\
   `兼容接口属性 <Compatible Interface Properties_>`_）。

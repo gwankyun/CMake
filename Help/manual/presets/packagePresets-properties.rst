@@ -71,85 +71,74 @@
 .. _`CMakePresets.packagePresets.configurePreset`:
 
 ``configurePreset``
-  An optional string specifying the name of a configure preset to
-  associate with this package preset. If ``configurePreset`` is not
-  specified, it must be inherited from the inherits preset (unless
-  this preset is hidden). The build directory is inferred from the
-  configure preset, so packaging will run in the same ``binaryDir``
-  that the configuration did and build did.
+  一个可选字符串，指定与此打包预设关联的配置预设的名称。如果未指定 ``configurePreset``，
+  则它必须从继承预设继承（除非该预设为隐藏）。构建目录是从配置预设推断出来的，
+  因此打包将在配置与构建所使用的同一个 ``binaryDir`` 中运行。
 
 .. _`CMakePresets.packagePresets.inheritConfigureEnvironment`:
 
 ``inheritConfigureEnvironment``
-  An optional boolean that defaults to ``true``. If ``true``, the
-  environment variables from the associated configure preset are
-  inherited after all inherited package preset environments, but
-  before environment variables explicitly specified in this package
-  preset.
+  一个可选布尔值，默认为 ``true``。若为 ``true``，来自所关联配置预设的环境变量
+  会在所有被继承的打包预设环境之后、在本打包预设显式指定的环境变量之前被继承。
 
 .. _`CMakePresets.packagePresets.generators`:
 
 ``generators``
-  An optional array of strings representing generators for CPack to use.
+  一个可选的字符串数组，表示供 CPack 使用的生成器。
 
 .. _`CMakePresets.packagePresets.configurations`:
 
 ``configurations``
-  An optional array of strings representing build configurations for CPack to package.
+  一个可选的字符串数组，表示供 CPack 打包的构建配置。
 
 .. _`CMakePresets.packagePresets.variables`:
 
 ``variables``
-  An optional map of variables to pass to CPack, equivalent to
-  :cpack-option:`-D` arguments. Each key is the name of a variable,
-  and the value is the string to assign to that variable.
+  一个可选映射，包含要传递给 CPack 的变量，等价于 :cpack-option:`-D` 参数。
+  每个键是变量的名称，值是要赋给该变量的字符串。
 
 .. _`CMakePresets.packagePresets.configFile`:
 
 ``configFile``
-  An optional string representing the config file for CPack to use.
+  一个可选字符串，表示供 CPack 使用的配置文件。
 
 .. _`CMakePresets.packagePresets.output`:
 
 ``output``
-  An optional object specifying output options. Valid keys are:
+  一个可选对象，指定输出选项。有效键为：
 
   .. include:: presets/packageOutput-properties.rst
 
 .. _`CMakePresets.packagePresets.packageName`:
 
 ``packageName``
-  An optional string representing the package name.
+  一个可选字符串，表示包名称。
 
   .. note::
 
-    Due to problems with the implementation, this field does not affect
-    the name of the final package file produced. However, other aspects
-    of the package may use the value, leading to inconsistencies. A
-    future CMake release may address this problem, but until then, it
-    is recommended that this field not be used.
+    由于实现上存在问题，此字段不会影响最终生成的包文件的名称。但包的其他方面可能会
+    使用该值，从而导致不一致。未来的 CMake 版本可能会解决此问题，但在那之前，建议
+    不要使用此字段。
 
 
 .. _`CMakePresets.packagePresets.packageVersion`:
 
 ``packageVersion``
-  An optional string representing the package version.
+  一个可选字符串，表示包版本。
 
   .. note::
 
-    Due to problems with the implementation, this field does not affect
-    the name of the final package file produced. However, other aspects
-    of the package may use the value, leading to inconsistencies. A
-    future CMake release may address this problem, but until then, it
-    is recommended that this field not be used.
+    由于实现上存在问题，此字段不会影响最终生成的包文件的名称。但包的其他方面可能会
+    使用该值，从而导致不一致。未来的 CMake 版本可能会解决此问题，但在那之前，建议
+    不要使用此字段。
 
 
 .. _`CMakePresets.packagePresets.packageDirectory`:
 
 ``packageDirectory``
-  An optional string representing the directory in which to place the package.
+  一个可选字符串，表示放置包的目录。
 
 .. _`CMakePresets.packagePresets.vendorName`:
 
 ``vendorName``
-  An optional string representing the vendor name.
+  一个可选字符串，表示供应商名称。

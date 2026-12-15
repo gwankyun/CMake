@@ -4,13 +4,11 @@
 .. _`CMakePresets.packagePresets.output.debug`:
 
 ``debug``
-  An optional boolean specifying whether or not to print debug
-  information. A value of ``true`` is equivalent to passing
-  :cpack-option:`--debug` on the command line.
+  一个可选布尔值，指定是否打印调试信息。值为 ``true`` 等价于
+  在命令行上传递 :cpack-option:`--debug`。
 
 .. _`CMakePresets.packagePresets.output.verbose`:
 
 ``verbose``
-  An optional boolean specifying whether or not to print
-  verbosely. A value of ``true`` is equivalent to passing
-  :cpack-option:`--verbose` on the command line.
+  一个可选布尔值，指定是否详细打印。值为 ``true`` 等价于在
+  命令行上传递 :cpack-option:`--verbose`。

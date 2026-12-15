@@ -9,4 +9,4 @@
 |INTERFACE_PROPERTY_LINK|\ 中指定它们自己的头文件位置。
 
 请参阅\ :manual:`cmake-packages(7)`\ 手册的\ :ref:`Creating Relocatable Packages`\
-章节，以讨论在创建用于重新分发的包时指定使用要求时必须采取的额外注意事项。
+章节，以讨论在创建用于重新分发的包时指定使用需求时必须采取的额外注意事项。
