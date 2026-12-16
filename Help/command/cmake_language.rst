@@ -5,7 +5,7 @@ cmake_language
 
 通过命令调用元操作。
 
-Synopsis
+概要
 ^^^^^^^^
 
 .. parsed-literal::
@@ -31,36 +31,35 @@ Synopsis
                    `CACHE_ENTRIES <PRINT_PROPERTIES-CACHE_ENTRIES_>`__ <entries>... }
                  NAMED <properties>...)
 
-Introduction
+引言
 ^^^^^^^^^^^^
 
-This command will call meta-operations on built-in CMake commands or
-those created via the :command:`macro` or :command:`function` commands.
+此命令会对内置的 CMake 命令，或通过 :command:`macro`、 :command:`function`
+命令创建的命令调用元操作。
 
-``cmake_language`` does not introduce a new variable or policy scope.
+``cmake_language`` 不会引入新的变量作用域或策略作用域。
 
-Calling Commands
+调用命令
 ^^^^^^^^^^^^^^^^
 
 .. signature::
   cmake_language(CALL <command> [<arg>...])
 
-  Calls the named ``<command>`` with the given arguments (if any).
-  For example, the code:
+  以给定参数（若有）调用指定的 ``<command>``。例如，以下代码：
 
   .. code-block:: cmake
 
     set(message_command "message")
     cmake_language(CALL ${message_command} STATUS "Hello World!")
 
-  is equivalent to
+  等价于
 
   .. code-block:: cmake
 
     message(STATUS "Hello World!")
 
   .. note::
-    To ensure consistency of the code, the following commands are not allowed:
+    为确保代码的一致性，不允许调用以下命令：
 
     * ``if`` / ``elseif`` / ``else`` / ``endif``
     * ``block`` / ``endblock``
@@ -69,16 +68,16 @@ Calling Commands
     * ``function`` / ``endfunction``
     * ``macro`` / ``endmacro``
 
-Evaluating Code
+求值代码
 ^^^^^^^^^^^^^^^
 
 .. signature::
   cmake_language(EVAL CODE <code>...)
   :target: EVAL
 
-  Evaluates the ``<code>...`` as CMake code.
+  将 ``<code>...`` 作为 CMake 代码求值。
 
-  For example, the code:
+  例如，以下代码：
 
   .. code-block:: cmake
 
@@ -95,7 +94,7 @@ Evaluating Code
       endif()"
     )
 
-  is equivalent to
+  等价于
 
   .. code-block:: cmake
 
@@ -114,7 +113,7 @@ Evaluating Code
 
     include(${CMAKE_CURRENT_BINARY_DIR}/eval.cmake)
 
-Deferring Calls
+延迟调用
 ^^^^^^^^^^^^^^^
 
 .. versionadded:: 3.19
@@ -122,80 +121,64 @@ Deferring Calls
 .. signature::
   cmake_language(DEFER <options>... CALL <command> [<arg>...])
 
-  Schedules a call to the named ``<command>`` with the given arguments (if any)
-  to occur at a later time.  By default, deferred calls are executed as if
-  written at the end of the current directory's ``CMakeLists.txt`` file,
-  except that they run even after a :command:`return` call.  Variable
-  references in arguments are evaluated at the time the deferred call is
-  executed.
+  安排在稍后的时间点，以给定参数（若有）调用指定的 ``<command>``。默认情况下，延迟调用的
+  执行效果就如同写在当前目录 ``CMakeLists.txt`` 文件的末尾一样；区别在于，即使发生了
+  :command:`return` 调用，它们也会执行。参数中的变量引用会在延迟调用被执行时才求值。
 
-  The options are:
+  选项如下：
 
   ``DIRECTORY <dir>``
-    Schedule the call for the end of the given directory instead of the
-    current directory.  The ``<dir>`` may reference either a source
-    directory or its corresponding binary directory.  Relative paths are
-    treated as relative to the current source directory.
+    将调用安排在给定目录的末尾执行，而非当前目录。 ``<dir>`` 既可以
+    引用源目录，也可以引用其对应的二进制目录。相对路径视为相对于当前源目录。
 
-    The given directory must be known to CMake, being either the top-level
-    directory or one added by :command:`add_subdirectory`.  Furthermore,
-    the given directory must not yet be finished processing.  This means
-    it can be the current directory or one of its ancestors.
+    给定目录必须是 CMake 已知的——即顶层目录，或由 :command:`add_subdirectory` 添加的
+    目录。此外，给定目录必须尚未处理完毕。这意味着它可以是当前目录，或是它的某个祖先目录。
 
   ``ID <id>``
-    Specify an identification for the deferred call.
-    The ``<id>`` may not be empty and may not begin with a capital letter ``A-Z``.
-    The ``<id>`` may begin with an underscore (``_``) only if it was generated
-    automatically by an earlier call that used ``ID_VAR`` to get the id.
+    为延迟调用指定一个标识。 ``<id>`` 不得为空，且不得以大写字母 ``A-Z`` 开头。只有当
+    ``<id>`` 是此前某次调用通过 ``ID_VAR`` 获取 id 时自动生成的，它才允许以下划线（ ``_`` ）
+    开头。
 
   ``ID_VAR <var>``
-    Specify a variable in which to store the identification for the
-    deferred call.  If ``ID <id>`` is not given, a new identification
-    will be generated and the generated id will start with an underscore (``_``).
+    指定一个变量，用于存储延迟调用的标识。如果未给出 ``ID <id>``，
+    则会生成一个新的标识，且生成的 id 将以下划线（ ``_`` ）开头。
 
-  The currently scheduled list of deferred calls may be retrieved:
+  当前已安排的延迟调用列表可以通过以下方式获取：
 
   .. code-block:: cmake
 
     cmake_language(DEFER [DIRECTORY <dir>] GET_CALL_IDS <var>)
 
-  This will store in ``<var>`` a :ref:`semicolon-separated list <CMake Language
-  Lists>` of deferred call ids.  The ids are for the directory scope in which
-  the calls have been deferred to (i.e. where they will be executed), which can
-  be different to the scope in which they were created.  The ``DIRECTORY``
-  option can be used to specify the scope for which to retrieve the call ids.
-  If that option is not given, the call ids for the current directory scope
-  will be returned.
+  这会在 ``<var>`` 中存储一个由延迟调用 id 组成的
+  :ref:`以分号分隔的列表 <CMake Language Lists>`。这些 id 属于调用被延迟到的目录作用域
+  （即它们将被执行的作用域），该作用域可以不同于创建它们的作用域。 ``DIRECTORY`` 选项可用
+  于指定要获取调用 id 的作用域。若未给出该选项，则返回当前目录作用域的调用 id。
 
-  Details of a specific call may be retrieved from its id:
+  特定调用的详情可以从其 id 获取：
 
   .. code-block:: cmake
 
     cmake_language(DEFER [DIRECTORY <dir>] GET_CALL <id> <var>)
 
-  This will store in ``<var>`` a :ref:`semicolon-separated list <CMake Language
-  Lists>` in which the first element is the name of the command to be
-  called, and the remaining elements are its unevaluated arguments (any
-  contained ``;`` characters are included literally and cannot be distinguished
-  from multiple arguments).  If multiple calls are scheduled with the same id,
-  this retrieves the first one.  If no call is scheduled with the given id in
-  the specified ``DIRECTORY`` scope (or the current directory scope if no
-  ``DIRECTORY`` option is given), this stores an empty string in the variable.
+  这会在 ``<var>`` 中存储一个 :ref:`以分号分隔的列表 <CMake Language Lists>`，其中
+  第一个元素是将要调用的命令的名称，其余元素是它尚未求值的参数（参数中包含的任何 ``;``
+  字符都按字面计入，无法与多个参数区分开来）。如果多个调用以同一个 id 被安排，则获取其中的
+  第一个。如果在指定的 ``DIRECTORY`` 作用域（若未给出 ``DIRECTORY`` 选项，则为当前目录
+  作用域）中没有以给定 id 安排的调用，则会在变量中存储一个空字符串。
 
-  Deferred calls may be canceled by their id:
+  延迟调用可以按其 id 取消：
 
   .. code-block:: cmake
 
     cmake_language(DEFER [DIRECTORY <dir>] CANCEL_CALL <id>...)
 
-  This cancels all deferred calls matching any of the given ids in the specified
-  ``DIRECTORY`` scope (or the current directory scope if no ``DIRECTORY`` option
-  is given).  Unknown ids are silently ignored.
+  这会取消指定 ``DIRECTORY`` 作用域（若未给出 ``DIRECTORY`` 选项，则为当前目录作用域）
+  中与任一给定 id 匹配的所有延迟调用。未知的 id 会被静默忽略。
 
-Deferred Call Examples
+延迟调用示例
 """"""""""""""""""""""
 
-For example, the code:
+例如，以下代码：
 
 .. code-block:: cmake
 
@@ -205,19 +188,18 @@ For example, the code:
   message("Immediate Message")
   set(deferred_message "Deferred Message")
 
-prints::
+prints
+
+输出如下： ::
 
   Immediate Message
   Deferred Message
 
-The ``Canceled Message`` is never printed because its command is
-canceled.  The ``deferred_message`` variable reference is not evaluated
-until the call site, so it can be set after the deferred call is scheduled.
+``Canceled Message`` 永远不会被打印，因为它的命令被取消了。 ``deferred_message``
+变量引用直到调用点才会被求值，所以它可以在延迟调用被安排之后再设置。
 
-In order to evaluate variable references immediately when scheduling a
-deferred call, wrap it using ``cmake_language(EVAL)``.  However, note that
-arguments will be re-evaluated in the deferred call, though that can be
-avoided by using bracket arguments.  For example:
+如果要在安排延迟调用时立即求值变量引用，可以用 ``cmake_language(EVAL)`` 把它包裹起来。
+不过要注意，参数在延迟调用中会被再次求值；若要避免这一点，可以使用方括号参数。例如：
 
 .. code-block:: cmake
 
@@ -230,7 +212,7 @@ avoided by using bracket arguments.  For example:
   message("Immediate Message")
   set(deferred_message "Deferred Message 2")
 
-also prints::
+同样输出如下： ::
 
   Immediate Message
   Deferred Message 1
