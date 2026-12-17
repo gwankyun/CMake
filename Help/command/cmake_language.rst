@@ -220,63 +220,52 @@ prints
 
 .. _dependency_providers:
 
-Dependency Providers
+依赖提供者
 ^^^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 3.24
 
-.. note:: A high-level introduction to this feature can be found in the
-          :ref:`Using Dependencies Guide <dependency_providers_overview>`.
+.. note:: 关于此特性的一篇高层次介绍可以在
+          :ref:`使用依赖项指南 <dependency_providers_overview>` 中找到。
 
 .. signature::
   cmake_language(SET_DEPENDENCY_PROVIDER <command>
                  SUPPORTED_METHODS <methods>...)
 
-  When a call is made to :command:`find_package` or
-  :command:`FetchContent_MakeAvailable`, the call may be forwarded to a
-  dependency provider which then has the opportunity to fulfill the request.
-  If the request is for one of the ``<methods>`` specified when the provider
-  was set, CMake calls the provider's ``<command>`` with a set of
-  method-specific arguments.  If the provider does not fulfill the request,
-  or if the provider doesn't support the request's method, or no provider
-  is set, the built-in :command:`find_package` or
-  :command:`FetchContent_MakeAvailable` implementation is used to fulfill
-  the request in the usual way.
+  当调用 :command:`find_package` 或 :command:`FetchContent_MakeAvailable`
+  时，该调用可能被转发给一个依赖提供者，后者随即有机会满足该请求。如果请求属于设置提供者
+  时所指定的 ``<methods>`` 之一，CMake 就会以一组随方法而定的参数调用提供者的
+  ``<command>``。如果提供者没有满足请求、提供者不支持请求所用的方法，或者没有设置任何提供者，
+  则使用内置的 :command:`find_package` 或 :command:`FetchContent_MakeAvailable`
+  实现按常规方式满足请求。
 
-  One or more of the following values can be specified for the ``<methods>``
-  when setting the provider:
+  设置提供者时， ``<methods>`` 可以取以下一个或多个值：
 
   ``FIND_PACKAGE``
-    The provider command accepts :command:`find_package` requests.
+    提供者命令接受 :command:`find_package` 请求。
 
   ``FETCHCONTENT_MAKEAVAILABLE_SERIAL``
-    The provider command accepts :command:`FetchContent_MakeAvailable`
-    requests.  It expects each dependency to be fed to the provider command
-    one at a time, not the whole list in one go.
+    提供者命令接受 :command:`FetchContent_MakeAvailable` 请求。它期望
+    每个依赖项逐一送入提供者命令，而不是一次性传入整个列表。
 
-  Only one provider can be set at any point in time.  If a provider is already
-  set when ``cmake_language(SET_DEPENDENCY_PROVIDER)`` is called, the new
-  provider replaces the previously set one.  The specified ``<command>`` must
-  already exist when ``cmake_language(SET_DEPENDENCY_PROVIDER)`` is called.
-  As a special case, providing an empty string for the ``<command>`` and no
-  ``<methods>`` will discard any previously set provider.
+  任一时刻只能设置一个提供者。如果调用 ``cmake_language(SET_DEPENDENCY_PROVIDER)``
+  时已经设置了提供者，新的提供者会替换先前设置的那个。指定的 ``<command>`` 在调用
+  ``cmake_language(SET_DEPENDENCY_PROVIDER)`` 时必须已经存在。作为
+  一种特殊情况，若 ``<command>`` 给出空字符串且不给出任何 ``<methods>``，
+  则会丢弃先前设置的任何提供者。
 
-  The dependency provider can only be set while processing one of the files
-  specified by the :variable:`CMAKE_PROJECT_TOP_LEVEL_INCLUDES` variable.
-  Thus, dependency providers can only be set as part of the first call to
-  :command:`project`.  Calling ``cmake_language(SET_DEPENDENCY_PROVIDER)``
-  outside of that context will result in an error.
+  依赖提供者只能在处理 :variable:`CMAKE_PROJECT_TOP_LEVEL_INCLUDES` 变量所指定的
+  文件之一期间设置。因此，依赖提供者只能作为对 :command:`project` 的第一次调用的一部分
+  来设置。在该上下文之外调用 ``cmake_language(SET_DEPENDENCY_PROVIDER)`` 将导致错误。
 
   .. versionadded:: 3.30
-    The :prop_gbl:`PROPAGATE_TOP_LEVEL_INCLUDES_TO_TRY_COMPILE` global
-    property can be set if the dependency provider also wants to be enabled
-    in whole-project calls to :command:`try_compile`.
+    如果依赖提供者还希望在针对整个项目的 :command:`try_compile` 调用中被启用，可以设置
+    :prop_gbl:`PROPAGATE_TOP_LEVEL_INCLUDES_TO_TRY_COMPILE` 全局属性。
 
   .. note::
-    The choice of dependency provider should always be under the user's control.
-    As a convenience, a project may choose to provide a file that users can
-    list in their :variable:`CMAKE_PROJECT_TOP_LEVEL_INCLUDES` variable, but
-    the use of such a file should always be the user's choice.
+    选择哪个依赖提供者应当始终由用户掌控。为方便起见，项目可以选择提供一个文件，供用户列在
+    他们的 :variable:`CMAKE_PROJECT_TOP_LEVEL_INCLUDES` 变量中，但是否
+    使用这样的文件应当始终由用户决定。
 
 Provider commands
 """""""""""""""""
