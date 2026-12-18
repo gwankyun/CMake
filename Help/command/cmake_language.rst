@@ -267,111 +267,87 @@ prints
     他们的 :variable:`CMAKE_PROJECT_TOP_LEVEL_INCLUDES` 变量中，但是否
     使用这样的文件应当始终由用户决定。
 
-Provider commands
+提供者命令
 """""""""""""""""
 
-Providers define a single ``<command>`` to accept requests.  The name of
-the command should be specific to that provider, not something overly
-generic that another provider might also use.  This enables users to compose
-different providers in their own custom provider.  The recommended form is
-``xxx_provide_dependency()``, where ``xxx`` is the provider-specific part
-(e.g. ``vcpkg_provide_dependency()``, ``conan_provide_dependency()``,
-``ourcompany_provide_dependency()``, and so on).
+提供者定义一个单独的 ``<command>`` 来接受请求。该命令的名称应当是该提供者专属的，
+而不是过于通用、其他提供者也可能使用的名称。这使用户能够在自己的自定义提供者中组合不同的
+提供者。推荐的形式是 ``xxx_provide_dependency()``，其中 ``xxx`` 是提供者专属的部分
+（例如 ``vcpkg_provide_dependency()``、 ``conan_provide_dependency()``、
+``ourcompany_provide_dependency()`` 等）。
 
 .. code-block:: cmake
 
   xxx_provide_dependency(<method> [<method-specific-args>...])
 
-Because some methods expect certain variables to be set in the calling scope,
-the provider command should typically be implemented as a macro rather than a
-function.  This ensures it does not introduce a new variable scope.
+由于某些方法期望在调用作用域中设置特定的变量，提供者命令通常应当
+实现为宏而非函数。这确保它不会引入新的变量作用域。
 
-The arguments CMake passes to the dependency provider depend on the type of
-request.  The first argument is always the method, and it will only ever
-be one of the ``<methods>`` that was specified when setting the provider.
+CMake 传递给依赖提供者的参数取决于请求的类型。第一个参数始终是
+方法，而且它只会是设置提供者时所指定的 ``<methods>`` 之一。
 
 ``FIND_PACKAGE``
-  The ``<method-specific-args>`` will be everything passed to the
-  :command:`find_package` call that requested the dependency.  The first of
-  these ``<method-specific-args>`` will therefore always be the name of the
-  dependency.  Dependency names are case-sensitive for this method because
-  :command:`find_package` treats them case-sensitively too.
+  ``<method-specific-args>`` 将是传给请求该依赖项的 :command:`find_package`
+  调用的全部内容。因此，这些 ``<method-specific-args>`` 中的第一个将始终是依赖项的名称。
+  对该方法而言，依赖项名称区分大小写，因为 :command:`find_package` 对它们也是区分大小写的。
 
-  If the provider command fulfills the request, it must set the same variable
-  that :command:`find_package` expects to be set.  For a dependency named
-  ``depName``, the provider must set ``depName_FOUND`` to true if it fulfilled
-  the request.  If the provider returns without setting this variable, CMake
-  will assume the request was not fulfilled and will fall back to the
-  built-in implementation.
+  如果提供者命令满足了请求，它必须设置 :command:`find_package` 期望被设置的同一个变量。
+  对于名为 ``depName`` 的依赖项，如果提供者满足了请求，就必须把 ``depName_FOUND`` 设置为
+  true。如果提供者返回时没有设置该变量，CMake 将认为请求未被满足，并回退到内置实现。
 
-  If the provider needs to call the built-in :command:`find_package`
-  implementation as part of its processing, it can do so by including the
-  ``BYPASS_PROVIDER`` keyword as one of the arguments.
+  如果提供者需要在其处理过程中调用内置的 :command:`find_package`
+  实现，可以在参数中加入 ``BYPASS_PROVIDER`` 关键字来做到这一点。
 
 ``FETCHCONTENT_MAKEAVAILABLE_SERIAL``
-  The ``<method-specific-args>`` will be everything passed to the
-  :command:`FetchContent_Declare` call that corresponds to the requested
-  dependency, with the following exceptions:
+  ``<method-specific-args>`` 将是传给与所请求依赖项对应的
+  :command:`FetchContent_Declare` 调用的全部内容，但有以下例外：
 
-  * If ``SOURCE_DIR`` or ``BINARY_DIR`` were not part of the original
-    declared arguments, they will be added with their default values.
-  * If :variable:`FETCHCONTENT_TRY_FIND_PACKAGE_MODE` is set to ``NEVER``,
-    any ``FIND_PACKAGE_ARGS`` will be omitted.
-  * The ``OVERRIDE_FIND_PACKAGE`` keyword is always omitted.
+  * 如果 ``SOURCE_DIR`` 或 ``BINARY_DIR`` 不在最初声明的参数中，
+    它们将以默认值补充加入。
+  * 如果 :variable:`FETCHCONTENT_TRY_FIND_PACKAGE_MODE` 被设置为
+    ``NEVER``，任何 ``FIND_PACKAGE_ARGS`` 都将被省略。
+  * ``OVERRIDE_FIND_PACKAGE`` 关键字始终被省略。
 
-  The first of the ``<method-specific-args>`` will always be the name of the
-  dependency.  Dependency names are case-insensitive for this method because
-  :module:`FetchContent` also treats them case-insensitively.
+  这些 ``<method-specific-args>`` 中的第一个将始终是依赖项的名称。对该方法而言，
+  依赖项名称不区分大小写，因为 :module:`FetchContent` 对它们也是不区分大小写的。
 
-  If the provider fulfills the request, it should call
-  :command:`FetchContent_SetPopulated`, passing the name of the dependency as
-  the first argument.  The ``SOURCE_DIR`` and ``BINARY_DIR`` arguments to that
-  command should only be given if the provider makes the dependency's source
-  and build directories available in exactly the same way as the built-in
-  :command:`FetchContent_MakeAvailable` command.
+  如果提供者满足了请求，它应当调用 :command:`FetchContent_SetPopulated`，并把依赖项的
+  名称作为第一个参数传入。只有当提供者以与内置 :command:`FetchContent_MakeAvailable`
+  命令完全相同的方式提供该依赖项的源目录和构建目录时，才应当给出传给该命令的 ``SOURCE_DIR``
+  和 ``BINARY_DIR`` 参数。
 
-  If the provider returns without calling :command:`FetchContent_SetPopulated`
-  for the named dependency, CMake will assume the request was not fulfilled
-  and will fall back to the built-in implementation.
+  如果提供者返回时没有为指定的依赖项调用 :command:`FetchContent_SetPopulated`，CMake
+  将认为请求未被满足，并回退到内置实现。
 
-  Note that empty arguments may be significant for this method (e.g. an empty
-  string following a ``GIT_SUBMODULES`` keyword).  Therefore, if forwarding
-  these arguments on to another command, extra care must be taken to avoid such
-  arguments being silently dropped.
+  注意，对该方法而言，空参数可能是有意义的（例如 ``GIT_SUBMODULES`` 关键字后面的空字符串）。
+  因此，如果把这些参数转发给另一个命令，必须格外小心，避免这类参数被悄悄丢弃。
 
-  If ``FETCHCONTENT_SOURCE_DIR_<uppercaseDepName>`` is set, then the
-  dependency provider will never see requests for the ``<depName>`` dependency
-  for this method. When the user sets such a variable, they are explicitly
-  overriding where to get that dependency from and are taking on the
-  responsibility that their overriding version meets any requirements for that
-  dependency and is compatible with whatever else in the project uses it.
-  Depending on the value of :variable:`FETCHCONTENT_TRY_FIND_PACKAGE_MODE`
-  and whether the ``OVERRIDE_FIND_PACKAGE`` option was given to
-  :command:`FetchContent_Declare`, having
-  ``FETCHCONTENT_SOURCE_DIR_<uppercaseDepName>`` set may also prevent the
-  dependency provider from seeing requests for a ``find_package(depName)``
-  call too.
+  如果设置了 ``FETCHCONTENT_SOURCE_DIR_<uppercaseDepName>``，那么对于该方法，
+  依赖提供者将永远不会看到对 ``<depName>`` 依赖项的请求。用户设置这样的变量，就是在显式
+  覆盖该依赖项的获取来源，同时也在承担责任：他们所用的覆盖版本必须满足该依赖项的任何要求，
+  并与项目中使用它的其他部分兼容。根据 :variable:`FETCHCONTENT_TRY_FIND_PACKAGE_MODE`
+  的值以及是否向 :command:`FetchContent_Declare` 给出了 ``OVERRIDE_FIND_PACKAGE``
+  选项，设置了 ``FETCHCONTENT_SOURCE_DIR_<uppercaseDepName>`` 也可能使依赖提供者无法看到对
+  ``find_package(depName)`` 调用的请求。
 
-Provider Examples
+提供者示例
 """""""""""""""""
 
-This first example only intercepts :command:`find_package` calls.  The
-provider command runs an external tool which copies the relevant artifacts
-into a provider-specific directory, if that tool knows about the dependency.
-It then relies on the built-in implementation to then find those artifacts.
-:command:`FetchContent_MakeAvailable` calls would not go through the provider.
+第一个示例只拦截 :command:`find_package` 调用。提供者命令运行一个外部工具，如果该工具
+认识这个依赖项，就把相关构件复制到一个提供者专属的目录中，然后依靠内置实现去找到这些构件。
+:command:`FetchContent_MakeAvailable` 调用不会经过该提供者。
 
 .. code-block:: cmake
   :caption: mycomp_provider.cmake
 
-  # Always ensure we have the policy settings this provider expects
+  # 始终确保我们拥有此提供者所期望的策略设置
   cmake_minimum_required(VERSION 3.24)
 
   set(MYCOMP_PROVIDER_INSTALL_DIR ${CMAKE_BINARY_DIR}/mycomp_packages
     CACHE PATH "The directory this provider installs packages to"
   )
-  # Tell the built-in implementation to look in our area first, unless
-  # the find_package() call uses NO_..._PATH options to exclude it
+  # 告诉内置实现优先在我们的区域中查找，
+  # 除非 find_package() 调用使用了 NO_..._PATH 选项将其排除
   list(APPEND CMAKE_MODULE_PATH ${MYCOMP_PROVIDER_INSTALL_DIR}/cmake)
   list(APPEND CMAKE_PREFIX_PATH ${MYCOMP_PROVIDER_INSTALL_DIR})
 
@@ -387,27 +363,23 @@ It then relies on the built-in implementation to then find those artifacts.
     SUPPORTED_METHODS FIND_PACKAGE
   )
 
-The user would then typically use the above file like so::
+用户随后通常会像这样使用上面的文件： ::
 
   cmake -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=/path/to/mycomp_provider.cmake ...
 
-The next example demonstrates a provider that accepts both methods, but
-only handles one specific dependency.  It enforces providing Google Test
-using :module:`FetchContent`, but leaves all other dependencies to be
-fulfilled by CMake's built-in implementation.  It accepts a few different
-names, which demonstrates one way of working around projects that hard-code
-an unusual or undesirable way of adding this particular dependency to the
-build.  The example also demonstrates how to use the :command:`list` command
-to preserve variables that may be overwritten by a call to
-:command:`FetchContent_MakeAvailable`.
+下一个示例演示了一个接受两种方法、但只处理一个特定依赖项的提供者。它强制使用
+:module:`FetchContent` 来提供 Google Test，而把所有其他依赖项留给 CMake 的内置实现去满足。
+它接受几个不同的名称，这演示了绕开那些以不寻常或不可取的方式硬编码添加该特定依赖项的项目的一种
+方法。该示例还演示了如何使用 :command:`list` 命令来保存可能被
+:command:`FetchContent_MakeAvailable` 调用覆盖的变量。
 
 .. code-block:: cmake
   :caption: mycomp_provider.cmake
 
   cmake_minimum_required(VERSION 3.24)
 
-  # Because we declare this very early, it will take precedence over any
-  # details the project might declare later for the same thing
+  # 因为我们很早就做了此声明，它会优先于项目稍后
+  # 针对同一内容可能声明的任何细节
   include(FetchContent)
   FetchContent_Declare(
     googletest
@@ -415,31 +387,30 @@ to preserve variables that may be overwritten by a call to
     GIT_TAG        e2239ee6043f73722e7aa812a459f54a28552929 # release-1.11.0
   )
 
-  # Both FIND_PACKAGE and FETCHCONTENT_MAKEAVAILABLE_SERIAL methods provide
-  # the package or dependency name as the first method-specific argument.
+  # FIND_PACKAGE 和 FETCHCONTENT_MAKEAVAILABLE_SERIAL 两种方法
+  # 都把包名或依赖项名称作为第一个随方法而定的参数。
   macro(mycomp_provide_dependency method dep_name)
     if("${dep_name}" MATCHES "^(gtest|googletest)$")
-      # Save our current command arguments in case we are called recursively
+      # 保存当前的命令参数，以防我们被递归调用
       list(APPEND mycomp_provider_args ${method} ${dep_name})
 
-      # This will forward to the built-in FetchContent implementation,
-      # which detects a recursive call for the same thing and avoids calling
-      # the provider again if dep_name is the same as the current call.
+      # 这会转发给内置的 FetchContent 实现；后者会检测对同一内容的
+      # 递归调用，并在 dep_name 与当前调用相同时不再调用提供者。
       FetchContent_MakeAvailable(googletest)
 
-      # Restore our command arguments
+      # 恢复我们的命令参数
       list(POP_BACK mycomp_provider_args dep_name method)
 
-      # Tell the caller we fulfilled the request
+      # 告诉调用者我们已满足请求
       if("${method}" STREQUAL "FIND_PACKAGE")
-        # We need to set this if we got here from a find_package() call
-        # since we used a different method to fulfill the request.
-        # This example assumes projects only use the gtest targets,
-        # not any of the variables the FindGTest module may define.
+        # 如果我们是从 find_package() 调用到达这里的，就需要设置它，
+        # 因为我们用了另一种方法来满足请求。
+        # 本示例假定项目只使用 gtest 目标，
+        # 而不使用 FindGTest 模块可能定义的任何变量。
         set(${dep_name}_FOUND TRUE)
       elseif(NOT "${dep_name}" STREQUAL "googletest")
-        # We used the same method, but were given a different name to the
-        # one we populated with. Tell the caller about the name it used.
+        # 我们使用了相同的方法，但得到的名称与实际填充所用的名称不同。
+        # 把调用者所用的名称告知它。
         FetchContent_SetPopulated(${dep_name}
           SOURCE_DIR "${googletest_SOURCE_DIR}"
           BINARY_DIR "${googletest_BINARY_DIR}"
@@ -455,10 +426,9 @@ to preserve variables that may be overwritten by a call to
       FETCHCONTENT_MAKEAVAILABLE_SERIAL
   )
 
-The final example demonstrates how to modify arguments to a
-:command:`find_package` call.  It forces all such calls to have the
-``QUIET`` keyword.  It uses the ``BYPASS_PROVIDER`` keyword to prevent
-calling the provider command recursively for the same dependency.
+最后一个示例演示了如何修改传给 :command:`find_package` 调用的参数。
+它强制所有此类调用都带上 ``QUIET`` 关键字。它使用 ``BYPASS_PROVIDER``
+关键字来防止针对同一依赖项递归调用提供者命令。
 
 .. code-block:: cmake
   :caption: mycomp_provider.cmake
@@ -474,7 +444,7 @@ calling the provider command recursively for the same dependency.
     SUPPORTED_METHODS FIND_PACKAGE
   )
 
-Getting current message log level
+获取当前消息日志级别
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 3.25
@@ -482,20 +452,16 @@ Getting current message log level
 .. signature::
   cmake_language(GET_MESSAGE_LOG_LEVEL <output_variable>)
 
-  Writes the current :command:`message` logging level
-  into the given ``<output_variable>``.
+  将当前 :command:`message` 日志级别写入给定的 ``<output_variable>``。
 
-  See :command:`message` for the possible logging levels.
+  可能的日志级别参见 :command:`message`。
 
-  The current message logging level can be set either using the
-  :cmake-option:`--log-level` command line option of the :manual:`cmake(1)`
-  program or using the :variable:`CMAKE_MESSAGE_LOG_LEVEL` variable.
+  当前消息日志级别既可以通过 :manual:`cmake(1)` 程序的 :cmake-option:`--log-level`
+  命令行选项设置，也可以通过 :variable:`CMAKE_MESSAGE_LOG_LEVEL` 变量设置。
 
-  If both the command line option and the variable are set, the command line
-  option takes precedence. If neither are set, the default logging level
-  is returned.
+  如果命令行选项和变量都设置了，命令行选项优先。如果二者都未设置，则返回默认日志级别。
 
-Terminating Scripts
+终止脚本
 ^^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 3.29
@@ -503,21 +469,18 @@ Terminating Scripts
 .. signature::
   cmake_language(EXIT <exit-code>)
 
-  Terminate the current :option:`cmake -P` script and exit with ``<exit-code>``.
+  终止当前的 :option:`cmake -P` 脚本，并以 ``<exit-code>`` 退出。
 
-  This command works only in :ref:`script mode <Script Processing Mode>`.
-  If used outside of that context, it will cause a fatal error.
+  此命令仅在 :ref:`脚本模式 <Script Processing Mode>` 中有效。
+  在该上下文之外使用将导致致命错误。
 
-  The ``<exit-code>`` should be non-negative.
-  If ``<exit-code>`` is negative, then the behavior
-  is unspecified (e.g., on Windows the error code -1
-  becomes ``0xffffffff``, and on Linux it becomes 255).
-  Exit codes above 255 may not be supported by the underlying
-  shell or platform, and some shells may interpret values
-  above 125 specially.  Therefore, it is advisable to only
-  specify an ``<exit-code>`` in the range 0 to 125.
+  ``<exit-code>`` 应当为非负值。如果 ``<exit-code>`` 为负，则行为
+  未指明（例如，在 Windows 上错误码 -1 会变成 ``0xffffffff``，而在
+  Linux 上会变成 255）。大于 255 的退出码可能不受底层 shell 或平台
+  支持，且某些 shell 会对大于 125 的值做特殊解释。因此，建议只指定
+  0 到 125 范围内的 ``<exit-code>``。
 
-Trace Control
+追踪控制
 ^^^^^^^^^^^^^
 
 .. versionadded:: 4.2
@@ -529,20 +492,17 @@ Trace Control
     TRACE
     TRACE-OFF
 
-  The TRACE subcommand controls runtime tracing of executed CMake commands and
-  macros within the current process. When enabled, trace output is written
-  in the same format as if CMake had been started with the
-  :option:`cmake --trace` or :option:`cmake --trace-expand` command line options.
+  TRACE 子命令控制对当前进程内执行的 CMake 命令和宏的运行时追踪。启用后，追踪输出的格式与以
+  :option:`cmake --trace` 或 :option:`cmake --trace-expand` 命令行选项启动 CMake 时相同。
 
-  Tracing scopes are nestable. Multiple ``TRACE ON`` calls may be active at the
-  same time, and each ``TRACE OFF`` deactivates one nesting level.
+  追踪作用域可以嵌套。多个 ``TRACE ON`` 调用可以同时处于活动状态，
+  而每个 ``TRACE OFF`` 会停用一层嵌套。
 
-  If CMake is run with :option:`cmake --trace` or :option:`cmake --trace-expand`,
-  those options override and force tracing globally, regardless of
-  ``cmake_language(TRACE OFF)`` calls. In such cases, the command may still
-  be invoked but has no effect on the trace state.
+  如果 CMake 是以 :option:`cmake --trace` 或 :option:`cmake --trace-expand` 运行的，
+  这些选项会覆盖并全局强制 启用追踪，无论是否有 ``cmake_language(TRACE OFF)`` 调用。在这种
+  情况下，该命令仍可被调用，但对追踪状态没有影响。
 
-Printing Targets
+打印目标
 ^^^^^^^^^^^^^^^^
 
 .. versionadded:: 4.5
@@ -550,44 +510,39 @@ Printing Targets
 .. signature::
   cmake_language(PRINT_TARGETS <filter>...)
 
-  Prints the names of all targets that currently exist, one per line,
-  annotated with their types (e.g. ``EXECUTABLE``, ``STATIC_LIBRARY``,
-  ``INTERFACE_LIBRARY``, ``UTILITY``).  Imported targets are additionally
-  annotated with ``IMPORTED``.  :ref:`Alias Targets` are not listed; their
-  aliased target is.
+  打印当前存在的所有目标的名称，每行一个，并附注其类型（例如 ``EXECUTABLE``、
+  ``STATIC_LIBRARY``、 ``INTERFACE_LIBRARY``、 ``UTILITY``）。导入目标还会额外附注
+  ``IMPORTED``。:ref:`别名目标 <Alias Targets>` 不会被列出；列出的是它们所别名的目标。
 
-  The output is sorted by target name and printed as a single status message.
-  Each ``<filter>`` may be one of:
+  输出按目标名称排序，并作为单条状态消息打印。每个 ``<filter>`` 可以是以下之一：
 
   ``REGEX <regex>``
-    Only list targets whose name matches the given
-    :ref:`regular expression <CMake Language Regex Specification>`.
-    If no target matches, a warning is issued.
+    只列出名称匹配给定 :ref:`正则表达式 <CMake Language Regex Specification>`
+    的目标。如果没有目标匹配，则会发出警告。
 
   ``IGNORE_CASE``
-    Match the ``REGEX`` case-insensitively.  Only valid with ``REGEX``.
+    对 ``REGEX`` 进行不区分大小写的匹配。仅在配合 ``REGEX`` 使用时有效。
 
   ``IMPORTED_ONLY``
-    Only list :ref:`Imported Targets`.
+    只列出 :ref:`导入目标 <Imported Targets>`。
 
   ``NO_IMPORTED``
-    Exclude imported targets; only list targets built by this project.
+    排除导入目标；只列出由本项目构建的目标。
 
-  ``IMPORTED_ONLY`` and ``NO_IMPORTED`` are mutually exclusive.  When neither
-  is given, both imported and non-imported targets are listed.
+  ``IMPORTED_ONLY`` 与 ``NO_IMPORTED`` 互斥。当二者都未给出时，导入目标和非导入目标都会被列出。
 
-Printing Targets Examples
+打印目标示例
 """""""""""""""""""""""""
 
 .. code-block:: cmake
 
   add_executable(app main.c)
   add_library(util STATIC util.c)
-  find_package(Threads REQUIRED)  # provides imported Threads::Threads
+  find_package(Threads REQUIRED)  # 提供导入目标 Threads::Threads
 
   cmake_language(PRINT_TARGETS REGEX "^(app|util)$" NO_IMPORTED)
 
-Gives::
+输出如下： ::
 
   -- Printing targets...
    Non-imported targets matching REGEX '^(app|util)$' (case sensitive):
