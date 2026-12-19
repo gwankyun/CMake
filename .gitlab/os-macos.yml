@@ -7,7 +7,7 @@
         GIT_CLONE_PATH: "$CI_BUILDS_DIR/cmake ci ext/$CI_CONCURRENT_ID"
 
 .macos_tart:
-    image: "registry.hub.docker.com/kitware/macos-ci-images:macos-26-xcode-27.0-20261006"
+    image: "registry.hub.docker.com/kitware/macos-ci-images:macos-26-xcode-27.3-20261215"
     variables:
         GIT_CLONE_PATH: "$CI_BUILDS_DIR/cmake-ci"
         TART_EXECUTOR_HOST_DIR: "false"
@@ -148,6 +148,14 @@
 
     variables:
         CMAKE_CONFIGURATION: macos_x86_64_ninja_ub
+        CMAKE_CI_JOB_NIGHTLY_IGNORE_DEPS: "true"
+
+.macos_arm64_makefiles:
+    extends: .macos_tart
+
+    variables:
+        CMAKE_CONFIGURATION: macos_arm64_makefiles
+        CMAKE_GENERATOR: "Unix Makefiles"
         CMAKE_CI_JOB_NIGHTLY_IGNORE_DEPS: "true"
 
 .macos_arm64_fastbuild:

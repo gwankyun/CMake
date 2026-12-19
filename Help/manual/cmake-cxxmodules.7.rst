@@ -70,7 +70,7 @@ CMake支持扫描C++模块源文件的编译器列表包括：
 
 对\ ``import std``\ 的支持仅限于以下工具链和标准库组合：
 
-* Clang 18.1.2及更高版本，搭配标准库\ ``libc++``\ 或\ ``libstdc++`` 
+* Clang 19.1 及更高版本，搭配标准库\ ``libc++``\ 或\ ``libstdc++`` 
 * MSVC toolset 14.36及更高版本（随Visual Studio 17.6及更高版本提供）
 * GCC 15 及更新版本，MacOS 除外
 * MacOS 上需 GCC 16 及更新版本
