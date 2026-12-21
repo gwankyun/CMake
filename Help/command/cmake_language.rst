@@ -549,7 +549,7 @@ CMake 传递给依赖提供者的参数取决于请求的类型。第一个参�
      app (EXECUTABLE)
      util (STATIC_LIBRARY)
 
-Printing Variables
+打印变量
 ^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 4.5
@@ -558,42 +558,37 @@ Printing Variables
   cmake_language(PRINT_VARIABLES
     [{ ALL [<filter>...] | NAMED <vars>... }])
 
-  Prints the values of variables in the current scope.  The set of
-  variables to print may be specified by one of:
+  打印当前作用域中变量的值。要打印的变量集合可以通过以下方式之一指定：
 
   ``ALL [<filter>...]`` (default)
-    Enumerates every regular variable in the current scope and every
-    cache entry, printing one entry per line.  Cache entries are annotated
-    as ``CACHE{<name>}:<TYPE>`` (e.g.
-    ``CACHE{CMAKE_INSTALL_PREFIX}:PATH = "/usr/local"``).  If a name
-    corresponds to both a cache entry and a regular variable, both are printed.
+    枚举当前作用域中的每个常规变量和每个缓存条目，每行打印一条。缓存条目附注为
+    ``CACHE{<name>}:<TYPE>`` （例如 ``CACHE{CMAKE_INSTALL_PREFIX}:PATH = "/usr/local"``）。
+    如果某个名称同时对应缓存条目和常规变量，则二者都会被打印。
 
-    Each ``<filter>`` may be one of:
+    每个 ``<filter>`` 可以是以下之一：
 
     ``NAME_REGEX <name-regex>``
-      Print only variables whose name matches the given
-      :ref:`regular expression <CMake Language Regex Specification>`.
+      只打印名称匹配给定 :ref:`正则表达式 <CMake Language Regex Specification>`
+      的变量。
     ``VALUE_REGEX <value-regex>``
-      Print only variables whose value matches the given
-      :ref:`regular expression <CMake Language Regex Specification>`.
+      只打印值匹配给定 :ref:`正则表达式 <CMake Language Regex Specification>`
+      的变量。
     ``IGNORE_CASE``
-      Lower-case both the pattern and the candidate string before matching,
-      so ``NAME_REGEX`` and ``VALUE_REGEX`` match case-insensitively.
+      在匹配前把模式和候选字符串都转为小写，使 ``NAME_REGEX`` 和
+      ``VALUE_REGEX`` 以不区分大小写的方式匹配。
 
-    When both regex filters are given, only variables matching both are
-    printed.  Each filter may be given at most once; if one is repeated, only
-    its last occurrence takes effect.
+    当同时给出两个正则过滤器时，只打印同时匹配二者的变量。每个
+    过滤器至多给出一次；如果重复给出，只有最后一次出现生效。
 
   ``NAMED <vars>...``
-    Prints one ``<var> = "<value>"`` entry per line, in the order given.  Note
-    that a regular variable shadows a cache entry of the same name.  A
-    ``<var>`` that is not defined prints as ``<var> = <NOTFOUND>``; a variable
-    set to the empty string is *defined* and prints as ``<var> = ""``.
+    按给定顺序每行打印一条 ``<var> = "<value>"`` 条目。注意，常规变量会遮蔽同名的缓存条目。
+    未定义的 ``<var>`` 打印为 ``<var> = <NOTFOUND>``；设置为空字符串的变量是 *已定义的*，
+    打印为 ``<var> = ""``。
 
-Printing Variables Examples
+打印变量示例
 """""""""""""""""""""""""""
 
-Printing a few specific variables:
+打印几个特定的变量：
 
 .. code-block:: cmake
 
@@ -601,7 +596,7 @@ Printing a few specific variables:
     PRINT_VARIABLES NAMED CMAKE_C_COMPILER CMAKE_MAJOR_VERSION NOT_SET
   )
 
-Gives::
+输出如下： ::
 
   -- Printing variables...
    Named variables:
@@ -609,7 +604,7 @@ Gives::
      CMAKE_MAJOR_VERSION = "4"
      NOT_SET = <NOTFOUND>
 
-Enumerating user variables and cache entries:
+枚举用户变量和缓存条目：
 
 .. code-block:: cmake
 
@@ -617,14 +612,14 @@ Enumerating user variables and cache entries:
   set(MY_PATH "/some/path" CACHE FILEPATH "")
   cmake_language(PRINT_VARIABLES ALL NAME_REGEX "^MY_")
 
-Gives::
+输出如下： ::
 
   -- Printing variables...
    Variables in scope at '/path/to/CMakeLists.txt' matching name '^MY_' (case sensitive):
      MY_FLAG = "on"
      CACHE{MY_PATH}:FILEPATH = "/some/path"
 
-Printing Properties
+打印属性
 ^^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 4.5
@@ -635,55 +630,45 @@ Printing Properties
    [{ ALL [<filter>...] | NAMED <properties>... }])
   :target: PRINT_PROPERTIES-TARGETS
 
-  Prints the values of properties for the specified targets.
-  The set of properties to print may be specified by one of:
+  打印指定目标的属性值。要打印的属性集合可以通过以下方式之一指定：
 
   ``ALL [<filter>...]`` (default)
-    Enumerates every property set on each named target, printing one entry
-    per property.
+    枚举每个指定目标上已设置的每个属性，每个属性打印一条。
 
-    Each optional ``<filter>`` may be one of:
+    每个可选的 ``<filter>`` 可以是以下之一：
 
     ``PROPERTY_NAME_REGEX <name-regex>``
-      Print properties whose name matches the given regular expression.
+      打印名称匹配给定正则表达式的属性。
     ``PROPERTY_VALUE_REGEX <value-regex>``
-      Print properties whose value matches the given regular expression.
+      打印值匹配给定正则表达式的属性。
 
-    When both filters are given, only properties matching both are printed.
-    Each filter may be given at most once; if one is repeated, only its last
-    occurrence takes effect.
+    当同时给出两个过滤器时，只打印同时匹配二者的属性。每个过滤器
+    至多给出一次；如果重复给出，只有最后一次出现生效。
 
-    If no property survives the regex filters for a given target, a
-    ``CMake Warning`` is emitted in place of that target's block.
+    如果某个给定目标没有任何属性通过正则过滤器，则会在该目标的
+    输出块位置发出一条 ``CMake Warning``。
 
   ``NAMED <properties>...``
-    Prints exactly the named properties on each entity, in the order given.
-    A property that is not set prints as ``<NOTFOUND>``.
+    按给定顺序精确打印每个实体上指定的属性。未设置的属性打印为 ``<NOTFOUND>``。
 
-  The ``<options>...`` are:
+  ``<options>...`` 有：
 
   ``DEFERRED``
-    Defers the print to generation time rather than running during
-    configure.  Useful when the properties of interest are populated by
-    later configure-time commands.  On its own it does not change which
-    targets are visited - only the named targets are printed.
+    将打印推迟到生成阶段，而不是在配置阶段执行。当感兴趣的属性由稍后的配置阶段命令
+    填充时很有用。单用它并不会改变访问哪些目标——只打印指定的目标。
 
   ``FOLLOW_DEPENDENCIES``
-    Implies ``DEFERRED``.  When set, the walk visits every target reachable
-    from each named target through any linkage - ``PUBLIC``, ``INTERFACE``,
-    ``PRIVATE``, and :genex:`$<LINK_ONLY:...>` - and prints the requested
-    properties for each.
+    隐含 ``DEFERRED``。设置后，遍历会访问从每个指定目标经由任何链接关系—— ``PUBLIC``、
+    ``INTERFACE``、 ``PRIVATE`` 以及
+    :genex:`$<LINK_ONLY:...>` ——可达的每个目标，并为各目标打印所请求的属性。
 
     .. note::
-       ``FOLLOW_DEPENDENCIES`` does not turn on generator-expression
-       evaluation for the property *values* this command prints.
-       The only place generator expression evaluation happens is internal:
-       on each visited target's link list (the effective ``LINK_LIBRARIES`` /
-       ``INTERFACE_LINK_LIBRARIES``), evaluated solely to identify which
-       dependencies are reachable.  Every printed property value,
-       including the link-list properties themselves, is emitted exactly
-       as stored, with generator expressions intact and unsubstituted.
-       This matches the behavior of :command:`get_target_property`.
+       ``FOLLOW_DEPENDENCIES`` 不会为本命令打印的属性 *值* 开启生成器表达式求值。
+       生成器表达式求值只发生在内部：在每个被访问目标的链接列表（生效的
+       ``LINK_LIBRARIES`` / ``INTERFACE_LINK_LIBRARIES``）上，且仅用于识别哪些
+       依赖项可达。每个打印出来的属性值——包括链接列表属性本身——都按存储时的原样输出，
+       其中的生成器表达式保持原状、不做替换。这与 :command:`get_target_property`
+       的行为一致。
 
 .. signature::
   cmake_language(PRINT_PROPERTIES SOURCES <sources>... NAMED <properties>...)
@@ -696,19 +681,16 @@ Printing Properties
     PRINT_PROPERTIES-TESTS
     PRINT_PROPERTIES-CACHE_ENTRIES
 
-  Prints the values of properties for the specified source files, directories,
-  tests, or cache entries.  Exactly one scope keyword must be specified.
-  The set of properties to print must be specified by:
+  打印指定的源文件、目录、测试或缓存条目的属性值。必须恰好指定一个
+  作用域关键字。要打印的属性集合必须通过以下方式指定：
 
   ``NAMED <properties>...``
-    Prints exactly the named properties on each entity, in the order given.
-    A property that is not set prints as ``<NOTFOUND>``.
+    按给定顺序精确打印每个实体上指定的属性。未设置的属性打印为 ``<NOTFOUND>``。
 
-Printing Properties Examples
+打印属性示例
 """"""""""""""""""""""""""""
 
-Printing the ``LOCATION`` and ``INTERFACE_INCLUDE_DIRECTORIES`` properties for
-both targets ``foo`` and ``bar``:
+打印目标 ``foo`` 和 ``bar`` 二者的 ``LOCATION`` 和 ``INTERFACE_INCLUDE_DIRECTORIES`` 属性：
 
 .. code-block:: cmake
 
@@ -718,7 +700,7 @@ both targets ``foo`` and ``bar``:
     NAMED LOCATION INTERFACE_INCLUDE_DIRECTORIES
   )
 
-Gives::
+输出如下： ::
 
   -- Printing properties...
    Properties for TARGET foo:
@@ -728,7 +710,7 @@ Gives::
      bar.LOCATION = "/usr/lib/libbar.so"
      bar.INTERFACE_INCLUDE_DIRECTORIES = "/usr/include;/usr/include/bar"
 
-Printing all properties on a target, filtered to a couple of names:
+打印一个目标上的全部属性，并按几个名称过滤：
 
 .. code-block:: cmake
 
@@ -742,15 +724,14 @@ Printing all properties on a target, filtered to a couple of names:
     PROPERTY_VALUE_REGEX "(ON|OFF)"
   )
 
-Gives::
+输出如下： ::
 
   -- Printing properties...
    All properties for TARGET my_lib matching name 'AUTOMOC' and value '(ON|OFF)':
      my_lib.AUTOMOC_COMPILER_PREDEFINES = "ON"
      my_lib.AUTOMOC_PATH_PREFIX = "OFF"
 
-Deferring the print of one target's properties to generation time, without
-visiting any dependencies:
+把一个目标的属性打印推迟到生成阶段，且不访问任何依赖项：
 
 .. code-block:: cmake
 
@@ -763,13 +744,13 @@ visiting any dependencies:
     NAMED SOURCES
   )
 
-Gives::
+输出如下： ::
 
   -- Printing properties...
    Properties for TARGET myexe:
      myexe.SOURCES = "main.c"
 
-Printing a property on a target and every reachable dependency:
+打印一个目标及其每个可达依赖项上的属性：
 
 .. code-block:: cmake
 
@@ -787,7 +768,7 @@ Printing a property on a target and every reachable dependency:
     NAMED MY_PROP
   )
 
-Gives::
+输出如下： ::
 
   -- Printing properties...
    Properties for TARGET mylib (and all reachable):
