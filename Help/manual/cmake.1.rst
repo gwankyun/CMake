@@ -186,9 +186,9 @@ CMake通过一个称为\ *生成器*\ 的后端为每个用户在本地生成一
    执行。
 
  .. versionadded:: 4.5
-   See the :envvar:`CMAKE_SYSTEM_ENVIRONMENT_ID` and
-   :envvar:`CMAKE_SYSTEM_ENVIRONMENT_ACTION` environment variables for a
-   mechanism to hint to :program:`cmake` when ``--fresh`` may be necessary.
+   有关在可能需要 ``--fresh`` 时向 :program:`cmake` 发出提示的机制，请参阅
+   :envvar:`CMAKE_SYSTEM_ENVIRONMENT_ID` 和 :envvar:`CMAKE_SYSTEM_ENVIRONMENT_ACTION`
+   环境变量。
 
 .. option:: -L[A][H]
 
@@ -603,75 +603,58 @@ CMake通过一个称为\ *生成器*\ 的后端为每个用户在本地生成一
 
 .. option:: --preset <preset>, --preset=<preset>
 
- Reads a :manual:`preset <cmake-presets(7)>` from CMake presets files.
- ``CMakePresets.json`` and ``CMakeUserPresets.json`` are the default files,
- which must be located in the same directory as the top level
- ``CMakeLists.txt`` file.  A file can also be specified with
- :cmake-option:`--presets-file`.
+ 从 CMake 预设文件中读取一个 :manual:`预设 <cmake-presets(7)>`。 ``CMakePresets.json``
+ 和 ``CMakeUserPresets.json`` 是默认的预设文件，它们必须与顶层 ``CMakeLists.txt`` 文件
+ 位于同一目录中。也可以用 :cmake-option:`--presets-file` 指定其他文件。
 
- The preset may specify the generator, the build directory, a list of
- variables, and other arguments to pass to CMake.
+ 预设可以指定生成器、构建目录、变量列表，以及要传递给 CMake 的其他参数。
 
- The :manual:`CMake GUI <cmake-gui(1)>` also recognizes and supports
- ``CMakePresets.json`` and ``CMakeUserPresets.json`` files. For full details
- on these files, see :manual:`cmake-presets(7)`.
+ :manual:`CMake GUI <cmake-gui(1)>` 同样识别并支持 ``CMakePresets.json`` 和
+ ``CMakeUserPresets.json`` 文件。有关这些文件的完整细节，请参阅 :manual:`cmake-presets(7)`。
 
- The presets are read before all other command line options, although the
- :cmake-option:`-S` option can be used to specify the source directory
- containing the ``CMakePresets.json`` and ``CMakeUserPresets.json`` files.
- If neither :cmake-option:`-S` nor :cmake-option:`--presets-file` are given,
- the current working directory is assumed to be the top level source directory
- and must contain ``CMakePresets.json`` and/or ``CMakeUserPresets.json``.
+ 预设会在所有其他命令行选项之前被读取，不过可以用 :cmake-option:`-S` 选项指定包含
+ ``CMakePresets.json`` 和 ``CMakeUserPresets.json`` 文件的源目录。如果 :cmake-option:`-S`
+ 和 :cmake-option:`--presets-file` 均未给定，则假定当前工作目录为顶层源目录，且其中必须包含
+ ``CMakePresets.json`` 和/或 ``CMakeUserPresets.json``。
 
- The options specified by the chosen preset (variables, generator, etc.)
- can all be overridden by manually specifying them on the command line.
- For example, if the preset sets a variable called ``MYVAR`` to ``1``,
- but the user sets it to ``2`` with a :cmake-option:`-D` argument,
- the value ``2`` is preferred.
+ 所选预设指定的选项（变量、生成器等）都可以通过在命令行上手动指定来覆盖。例如，如果预设将名为
+ ``MYVAR`` 的变量设置为 ``1``，而用户用 :cmake-option:`-D` 参数将其设置为 ``2``，
+ 则优先采用值 ``2``。
 
  .. versionadded:: 3.21
-   The :cmake-option:`-B` option may optionally be specified with a different
-   binary directory than the one specified by the
-   :preset:`configurePresets.binaryDir` field.
+   :cmake-option:`-B` 选项可以选择性地指定一个与 :preset:`configurePresets.binaryDir`
+   字段所指定目录不同的二进制目录。
 
  .. versionchanged:: 4.4
-   If :cmake-option:`--presets-file` is specified, neither of
-   ``CMakePresets.json`` nor ``CMakeUserPresets.json`` are required to be
-   present.  In prior versions, the presence of these files in the top-level
-   source directory (whether via :cmake-option:`-S` or the current working
-   directory) was strictly required.
+   如果指定了 :cmake-option:`--presets-file`，则 ``CMakePresets.json`` 和
+   ``CMakeUserPresets.json`` 均不要求存在。在先前的版本中，严格要求这些文件存在于顶层源目录中
+   （无论是通过 :cmake-option:`-S` 还是通过当前工作目录）。
 
 .. option:: --presets-file <file>, --presets-file=<file>
 
  .. versionadded:: 4.4
 
- Reads :manual:`presets <cmake-presets(7)>` from the given ``<file>``. The
- specified path may be absolute or relative to the current working directory.
- If ``--presets-file`` is given, presets defined in ``CMakePresets.json`` and
- ``CMakeUserPresets.json`` will be ignored.
+ 从给定的 ``<file>`` 读取 :manual:`预设 <cmake-presets(7)>`。指定的路径可以是绝对路径，
+ 也可以是相对于当前工作目录的相对路径。如果给定了 ``--presets-file``， ``CMakePresets.json``
+ 和 ``CMakeUserPresets.json`` 中定义的预设将被忽略。
 
 .. option:: --list-presets[=<type>]
 
- Lists presets according to the specified ``<type>``.  Valid values are
- ``configure``, ``build``, ``test``, ``package``, ``workflow``, ``all``, or
- any of those values with ``-defined`` appended.  The ``defined`` value is an
- alias for ``configure-defined``.  If ``<type>`` is omitted, ``configure`` is
- assumed.
+ 根据指定的 ``<type>`` 列出预设。有效值为 ``configure``、 ``build``、 ``test``、
+ ``package``、 ``workflow``、 ``all``，或者这些值中任何一个附加 ``-defined`` 后的形式。
+ ``defined`` 值是 ``configure-defined`` 的别名。如果省略 ``<type>``，则假定使用
+ ``configure``。
 
- The values without the ``-defined`` suffix list available presets.  The
- suffixed values list all non-hidden defined presets of the selected type,
- including unavailable presets with the reason they cannot be used.  The
- ``all`` and ``all-defined`` values select every preset type.
+ 不带 ``-defined`` 后缀的值列出可用的预设。带后缀的值列出所选类型的所有未隐藏的已定义预设，
+ 包括不可用的预设以及它们无法使用的原因。 ``all`` 和 ``all-defined`` 值选择所有预设类型。
 
  .. versionchanged:: 4.4
-   If :cmake-option:`--presets-file` is specified, the presets defined in the
-   given ``<file>`` will be listed.  Otherwise, the top-level source directory
-   (whether via :cmake-option:`-S` or the current working directory) must
-   contain ``CMakePresets.json`` and/or ``CMakeUserPresets.json``.
-   In prior versions, the latter was strictly required.
+   如果指定了 :cmake-option:`--presets-file`，将列出给定的 ``<file>`` 中定义的预设。
+   否则，顶层源目录（无论是通过 :cmake-option:`-S` 还是当前工作目录）必须包含
+   ``CMakePresets.json`` 和/或 ``CMakeUserPresets.json``。在先前的版本中，严格要求后者存在。
 
  .. versionadded:: 4.5
-   Support for the ``workflow``, ``defined``, and ``-defined`` values.
+   对 ``workflow``、 ``defined`` 和 ``-defined`` 值的支持。
 
 .. option:: --debugger
 
@@ -741,45 +724,37 @@ CMake提供了一个命令行签名来构建已经生成的项目二叉树：
 
 .. option:: --preset <preset>, --preset=<preset>
 
-  Use a build :manual:`preset <cmake-presets(7)>` to specify build options.
-  The project binary directory is inferred from the
-  :preset:`buildPresets.configurePreset` key unless a directory is specified
-  after ``--build``.
+  使用构建 :manual:`预设 <cmake-presets(7)>` 来指定构建选项。除非在 ``--build`` 之后
+  指定了目录，否则项目的二进制目录将根据 :preset:`buildPresets.configurePreset` 键推断得出。
 
   .. versionadded:: 4.3
     ``cmake --build``\ 现在支持同时指定构建目录和预设。
 
   .. versionchanged:: 4.4
-    ``cmake --build <dir> --preset`` no longer needs to be called from the
-    directory containing ``CMakePresets.json`` or ``CMakeUserPresets.json``.
-    If :cmake-build-option:`--presets-file` is specified, CMake will use that
-    file; otherwise, the presets file(s) can be inferred from the current
-    build directory's ``CMakeCache.txt``.
+    ``cmake --build <dir> --preset`` 不再需要从包含 ``CMakePresets.json`` 或
+    ``CMakeUserPresets.json`` 的目录调用。如果指定了 :cmake-build-option:`--presets-file`，
+    CMake 将使用该文件；否则，可以从当前构建目录的 ``CMakeCache.txt`` 推断预设文件。
 
 .. option:: --presets-file <file>, --presets-file=<file>
 
   .. versionadded:: 4.4
 
-  Reads :manual:`presets <cmake-presets(7)>` from the given ``<file>``. The
-  specified path may be absolute or relative to the current working directory.
-  If ``--presets-file`` is given, presets defined in ``CMakePresets.json`` and
-  ``CMakeUserPresets.json`` will be ignored.
+  从给定的 ``<file>`` 读取 :manual:`预设 <cmake-presets(7)>`。指定的路径可以是绝对路径，
+  也可以是相对于当前工作目录的相对路径。如果给定了 ``--presets-file``， ``CMakePresets.json``
+  和 ``CMakeUserPresets.json`` 中定义的预设将被忽略。
 
 .. option:: --list-presets[=defined]
 
-  Lists the available build presets. With ``defined``, all non-hidden defined
-  build presets are listed, including unavailable presets with the reason they
-  cannot be used.
+  列出可用的构建预设。若使用 ``defined``，则列出所有未隐藏的已定义构建预设，包括不可用的预设
+  以及它们无法使用的原因。
 
   .. versionchanged:: 4.4
-    ``cmake --build <dir> --list-presets`` no longer needs to be called from
-    the directory containing ``CMakePresets.json`` or ``CMakeUserPresets.json``.
-    If :cmake-build-option:`--presets-file` is specified, only presets defined
-    in the given ``<file>`` will be listed; otherwise, the presets file(s) are
-    inferred from the current build directory's ``CMakeCache.txt``.
+    ``cmake --build <dir> --list-presets`` 不再需要从包含 ``CMakePresets.json`` 或
+    ``CMakeUserPresets.json`` 的目录调用。如果指定了 :cmake-build-option:`--presets-file`，
+    则只列出给定的 ``<file>`` 中定义的预设；否则，将从当前构建目录的 ``CMakeCache.txt`` 推断预设文件。
 
   .. versionadded:: 4.5
-    Support for the ``defined`` value.
+    对 ``defined`` 值的支持。
 
 .. option:: -j [<jobs>], --parallel [<jobs>]
 
@@ -883,7 +858,7 @@ CMake提供了一个命令行签名来安装已经生成的项目二进制树：
 
   .. versionadded:: 4.4
 
-    Supports installing more than one component:
+    支持安装多个组件：
 
     * ``--component <compA> <compB>``
     * ``--component <compA> --component <compB>``
@@ -1102,17 +1077,14 @@ CMake通过签名提供内置命令行工具
   ``instrumentation``
     .. versionadded:: 4.5
 
-    A JSON object describing the supported :manual:`cmake-instrumentation(7)`
-    versions.  Keys are:
+    一个描述所支持的 :manual:`cmake-instrumentation(7)` 版本的 JSON 对象。键如下：
 
     ``apiVersion``
-      The supported instrumentation API version as an integer.
-      See :ref:`cmake-instrumentation API v1`.
+      所支持的插桩 API 版本，以整数表示。详见 :ref:`cmake-instrumentation API v1`。
 
     ``dataVersion``
-      A JSON object containing ``major`` and ``minor`` integer members
-      specifying the latest supported instrumentation data version.
-      See :ref:`cmake-instrumentation Data Version`.
+      一个 JSON 对象，其中包含指定最新受支持的插桩数据版本的整数成员 ``major`` 和
+      ``minor``。详见 :ref:`cmake-instrumentation Data Version`。
 
   ``serverMode``
     如果cmake支持服务器模式，则为\ ``true``，否则为\ ``false``。自CMake 3.20以来总是false。
@@ -1150,7 +1122,7 @@ CMake通过签名提供内置命令行工具
 
   .. versionadded:: 4.4
 
-    ``cat`` will print the standard input when no arguments are passed.
+    当未传递任何参数时， ``cat`` 将打印标准输入。
 
 .. program:: cmake-E
 

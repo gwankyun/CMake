@@ -3,7 +3,7 @@ source_group
 
 在IDE中定义一个源码分组。有两个不同的签名来创建源码分组。
 
-Synopsis
+概要
 ^^^^^^^^
 
 .. parsed-literal::
@@ -13,39 +13,33 @@ Synopsis
 
   source_group(`TREE`_ <root> [PREFIX <prefix>] [FILES <src>...])
 
-Overview
+概述
 ^^^^^^^^
 
 定义一个组，项目文件中的源文件将被放入该组中。这旨在为Visual Studio设置文件选项卡。
 
-The group is scoped in the directory where the command is called, and applies
-to sources in targets created in that directory.
+该组的作用域限于调用该命令的目录，并应用于在该目录中创建的目标的源文件。
 
-If the file set or the source file matches multiple groups, the *last* group
-that explicitly lists the file set with ``FILE_SETS`` or the file with
-``FILES`` will be favored, if any.
+如果文件集或源文件匹配多个组，则优先选用以 ``FILE_SETS`` 显式列出该文件集、或以 ``FILES``
+显式列出该文件的 *最后一个* 组（若存在）。
 
-To determine the group of a source file, the algorithm used is as follows:
+为确定源文件所属的组，所使用的算法如下：
 
-1. The file is part of a file set:
+1. 该文件属于某个文件集：
 
   .. versionadded:: 4.5
 
-  a. Use the :prop_fs:`SOURCE_GROUP` file set property if any.
-  b. Search for the *last* group which explicitly lists this file set.
+  a. 若存在 :prop_fs:`SOURCE_GROUP` 文件集属性，则使用之。
+  b. 搜索显式列出该文件集的 *最后一个* 组。
 
-2. The file is not part of a file set or no group was defined for this file
-   set:
+2. 该文件不属于任何文件集，或没有为该文件集定义过组：
 
-  a. Use the :prop_sf:`SOURCE_GROUP` source property if any.
-  b. Search for the *last* group which explicitly lists this source file.
+  a. 若存在 :prop_sf:`SOURCE_GROUP` 源文件属性，则使用之。
+  b. 搜索显式列出该源文件的 *最后一个* 组。
 
-3. If no group explicitly lists the file set or the file, the *last* group
-   whose regular expression matches the file will be favored.
+3. 如果没有任何组显式列出该文件集或该文件，则优先选用正则表达式与该文件匹配的 *最后一个* 组。
 
-The ``<group>`` and ``<prefix>`` arguments may contain forward
-slashes or backslashes to specify subgroups.  Backslashes need to be escaped
-appropriately:
+``<group>`` 和 ``<prefix>`` 参数可以包含正斜杠或反斜杠来指定子组。反斜杠需要被适当地转义：
 
 .. code-block:: cmake
 
@@ -56,7 +50,7 @@ appropriately:
 .. versionadded:: 3.18
   允许使用正斜杠（\ ``/``\ ）来指定子组。
 
-Commands
+命令
 ^^^^^^^^
 
 .. signature::
@@ -64,71 +58,59 @@ Commands
                        [FILE_SETS <fileset>... TARGET <target>]...)
   :target: <group>
 
-  The options are:
+  选项如下：
 
   ``<group>``
-    The name of the group.
+    组的名称。
 
   ``FILES <src>...``
-    Any source file specified explicitly will be placed in group
-    ``<group>``.  Relative paths are interpreted with respect to the
-    current source directory.
+    显式指定的任何源文件都将被放入组 ``<group>`` 中。相对路径会被视为相对于当前源目录。
 
     .. versionadded:: 4.3
-      Arguments to ``FILES`` may use
-      :manual:`generator expressions <cmake-generator-expressions(7)>`.
+      ``FILES`` 的参数可以使用 :manual:`生成器表达式 <cmake-generator-expressions(7)>`。
 
   ``REGULAR_EXPRESSION <regex>``
-    Any source file whose name matches the regular expression will
-    be placed in group ``<group>``.
+    名称与该正则表达式匹配的任何源文件都将被放入组 ``<group>`` 中。
 
   ``FILE_SETS <fileset>...``
     .. versionadded:: 4.5
 
-    List of file sets. Files of these file sets will be placed in group
-    ``<group>``. Arguments to ``FILE_SETS`` may use
-    :manual:`generator expressions <cmake-generator-expressions(7)>`.
-    See the :manual:`cmake-buildsystem(7)` manual for more details on
-    :ref:`File Sets`.
+    文件集的列表。这些文件集中的文件将被放入组 ``<group>`` 中。 ``FILE_SETS``
+    的参数可以使用 :manual:`生成器表达式 <cmake-generator-expressions(7)>`。
+    有关 :ref:`文件集 <File Sets>` 的更多细节，请参阅 :manual:`cmake-buildsystem(7)`
+    手册。
 
   ``TARGET <target>``
     .. versionadded:: 4.5
 
-    Associate the file sets declared with the previous ``FILE_SETS`` keyword
-    with the target ``<target>``.
+    将先前 ``FILE_SETS`` 关键字声明的文件集与目标 ``<target>`` 相关联。
 
   .. note::
 
-    The pattern ``FILE_SETS <fileset>... TARGET <target>`` can be repeated
-    multiple times.
+    模式 ``FILE_SETS <fileset>... TARGET <target>`` 可以重复多次。
 
 .. signature::
   source_group(TREE <root> [PREFIX <prefix>] [FILES <src>...])
 
   .. versionadded:: 3.8
 
-  The options are:
+  选项如下：
 
   ``TREE <root>``
-    CMake will automatically detect, from ``<src>`` files paths, source groups
-    it needs to create, to keep structure of source groups analogically to the
-    actual files and directories structure in the project. Paths of ``<src>``
-    files will be cut to be relative to ``<root>``. The command fails if the
-    paths within ``src`` do not start with ``root``.
+    CMake 会从 ``<src>`` 文件的路径中自动检测需要创建的源文件组，以使源文件组的结构与项目
+    中实际的文件和目录结构保持类似。 ``<src>`` 文件的路径将被截断为相对于 ``<root>`` 的路径。
+    如果 ``src`` 中的路径不以 ``root`` 开头，该命令将失败。
 
   ``PREFIX <prefix>``
-    Source group and files located directly in ``<root>`` path, will be placed
-    in ``<prefix>`` source groups.
+    直接位于 ``<root>`` 路径下的源文件组和文件，将被放入 ``<prefix>`` 源文件组中。
 
   ``FILES <src>...``
-    List of files used to create source group structure. Relative paths are
-    interpreted with respect to the current source directory.
+    用于创建源文件组结构的文件列表。相对路径会被视为相对于当前源目录。
 
     .. versionadded:: 4.3
-      Arguments to ``FILES`` may use
-      :manual:`generator expressions <cmake-generator-expressions(7)>`.
+      ``FILES`` 的参数可以使用 :manual:`生成器表达式 <cmake-generator-expressions(7)>`。
 
-Legacy Support
+遗留支持
 ^^^^^^^^^^^^^^
 为了实现向后兼容，提供了以下简写形式
 
