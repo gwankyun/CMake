@@ -1162,11 +1162,9 @@ CMake通过签名提供内置命令行工具
 .. option:: copy_directory <dir>... <destination>,
             copy_directory -t <destination> <dir>...
 
-  Copy content of ``<dir>...`` directories to a ``<destination>`` directory.
-  If the ``<destination>`` directory does not exist it will be created.
-  If ``-t`` is not specified, the last argument is assumed to be the
-  ``<destination>``.
-  ``copy_directory`` does follow symlinks.
+  将 ``<dir>...`` 目录的内容复制到 ``<destination>`` 目录。如果 ``<destination>``
+  目录不存在，则将创建它。如果未指定 ``-t``，则假定最后一个参数为 ``<destination>``。
+  ``copy_directory`` 遵循符号链接。
 
   .. versionadded:: 3.5
     支持多个输入目录。
@@ -1175,22 +1173,20 @@ CMake通过签名提供内置命令行工具
     当源目录不存在时，该命令将失败。之前，它通过创建一个空的目标目录而成功。
 
   .. versionadded:: 4.4
-    Support for the ``-t`` argument.
+    支持 ``-t`` 参数。
 
 .. option:: copy_directory_if_different <dir>... <destination>,
             copy_directory_if_different -t <destination> <dir>...
 
   .. versionadded:: 3.26
 
-  Copy changed content of ``<dir>...`` directories to a ``<destination>`` directory.
-  If the ``<destination>`` directory does not exist it will be created.
-  If ``-t`` is not specified, the last argument is assumed to be the
-  ``<destination>``.
+  将 ``<dir>...`` 目录中发生更改的内容复制到 ``<destination>`` 目录。如果 ``<destination>``
+  目录不存在，则将创建它。如果未指定 ``-t``，则假定最后一个参数为 ``<destination>``。
 
   ``copy_directory_if_different``\ 遵循符号链接。当源目录不存在时，命令执行失败。
 
   .. versionadded:: 4.4
-    Support for the ``-t`` argument.
+    支持 ``-t`` 参数。
 
 .. option:: copy_directory_if_newer <dir>... <destination>,
             copy_directory_if_newer -t <destination> <dir>...
@@ -1200,8 +1196,7 @@ CMake通过签名提供内置命令行工具
   将\ ``<dir>...``\ 目录的内容复制到一个\ ``<destination>``\ 目录，\
   仅当源文件比目标文件更新时（基于文件时间戳）执行复制。\
   如果此\ ``<destination>``\ 目录不存在，则会自动创建。
-  If ``-t`` is not specified, the last argument is assumed to be the
-  ``<destination>``.
+  如果未指定 ``-t``，则假定最后一个参数为 ``<destination>``。
 
   ``copy_directory_if_newer``\ 会跟随符号链接。\
   当源目录不存在时，该命令将失败。\
@@ -1209,22 +1204,20 @@ CMake通过签名提供内置命令行工具
   因为它仅比较文件时间戳而非文件内容。
 
   .. versionadded:: 4.4
-    Support for the ``-t`` argument.
+    支持 ``-t`` 参数。
 
 .. option:: copy_if_different <file>... <destination>,
             copy_if_different -t <destination> <file>...
 
-  Copy files to ``<destination>`` (either file or directory) if
-  they have changed.
-  If multiple files are specified, or if ``-t`` is specified,
-  the ``<destination>`` must be a directory and it must exist.
-  ``copy_if_different`` does follow symlinks.
+  将已更改的文件复制到 ``<destination>`` （可以是文件或目录）。如果指定了多个文件，
+  或者指定了 ``-t``，则 ``<destination>`` 必须是一个已经存在的目录。
+  ``copy_if_different`` 遵循符号链接。
 
   .. versionadded:: 3.5
     支持多个输入文件。
 
   .. versionadded:: 4.4
-    Support for the ``-t`` argument.
+    支持 ``-t`` 参数。
 
 .. option:: copy_if_newer <file>... <destination>,
             copy_if_newer -t <destination> <file>...
@@ -1233,14 +1226,13 @@ CMake通过签名提供内置命令行工具
 
   将文件复制到\ ``<destination>``\ （可以是文件或目录），\
   仅当源文件比目标文件更新时（基于文件时间戳）执行复制。\
-  If multiple files are specified, or if ``-t`` is specified,
-  the ``<destination>`` must be a directory and it must exist.\
+  如果指定了多个文件，或者指定了 ``-t``，则 ``<destination>`` 必须是一个已经存在的目录。
   ``copy_if_newer``\ 会跟随符号链接。\
   此命令比\ ``copy_if_different``\ 更快，\
   因为它仅比较文件时间戳而非文件内容。
 
   .. versionadded:: 4.4
-    Support for the ``-t`` argument.
+    支持 ``-t`` 参数。
 
 .. option:: create_symlink <old> <new>
 
@@ -1578,33 +1570,29 @@ CMake通过签名提供内置命令行工具
 
     .. versionadded:: 4.4
 
-    Specify the pathname character encoding used in the archive.
+    指定存档中使用的路径名字符编码。
 
-    The ``<encoding>`` may be one of:
+    ``<encoding>`` 可以是以下值之一：
 
     ``UTF-8``
-      Archive pathnames are encoded as UTF-8.
+      存档路径名以 UTF-8 编码。
 
-      This is the default since CMake 4.4.
+      这是自 CMake 4.4 起的默认值。
 
     ``OEM``
-      On Windows platforms, pathnames are encoded as using the original
-      equipment manufacturer (OEM) code page.  On non-Windows platforms,
-      pathnames are encoded according to the current locale.
+      在 Windows 平台上，路径名使用原始设备制造商（OEM）代码页编码。在非 Windows
+      平台上，路径名根据当前区域设置编码。
 
-      In CMake 4.3 and below, the ``OEM`` encoding (current locale)
-      was always used.
+      在 CMake 4.3 及更低版本中，总是使用 ``OEM`` 编码（当前区域设置）。
 
     ``UTF-16LE``, ``UTF-16BE``
-      Archive pathnames are encoded as UTF-16 little-endian or big-endian.
+      存档路径名以 UTF-16 小端序或大端序编码。
 
     ``...``
-      Any encoding name supported by ``iconv`` on the current platform.
-      On Windows, code page names may be specified.
+      当前平台上 ``iconv`` 支持的任意编码名称。在 Windows 上，可以指定代码页名称。
 
     .. note::
-      ``7zip`` archives always encode paths as ``UTF-16LE``,
-      so this option is silently ignored for that format.
+      ``7zip`` 存档总是将路径编码为 ``UTF-16LE``，因此对该格式会静默忽略此选项。
 
   .. option:: --cmake-tar-threads=<number>
 
@@ -1776,35 +1764,30 @@ CMake为基于Makefile的项目提供了一个类似pkg-config的助手：
       $ cmake --workflow my-preset
 
   .. versionchanged:: 4.4
-    If :cmake-workflow-option:`--presets-file` is specified, neither of
-    ``CMakePresets.json`` nor ``CMakeUserPresets.json`` are required to be
-    present.  Otherwise, they are required to be present in the top level
-    source directory.  In prior versions, this was strictly required.
+    如果指定了 :cmake-workflow-option:`--presets-file`，则 ``CMakePresets.json``
+    和 ``CMakeUserPresets.json`` 均不要求存在。否则，要求它们存在于顶层源目录中。
+    在先前的版本中，这是严格要求的。
 
 .. option:: --presets-file <file>, --presets-file=<file>
 
   .. versionadded:: 4.4
 
-  Reads :manual:`presets <cmake-presets(7)>` from the given ``<file>``. The
-  specified path may be absolute or relative to the current working directory.
-  If ``--presets-file`` is given, presets defined in ``CMakePresets.json`` and
-  ``CMakeUserPresets.json`` will be ignored.
+  从给定的 ``<file>`` 读取 :manual:`预设 <cmake-presets(7)>`。指定的路径可以是绝对路径，
+  也可以是相对于当前工作目录的相对路径。如果给定了 ``--presets-file``， ``CMakePresets.json``
+  和 ``CMakeUserPresets.json`` 中定义的预设将被忽略。
 
 .. option:: --list-presets[=defined]
 
-  Lists the available workflow presets. With ``defined``, all defined
-  workflow presets are listed. Unavailable presets are shown with the first
-  unavailable step and its reason.
+  列出可用的工作流预设。若使用 ``defined``，则列出所有已定义的工作流预设。对于不可用的预设，
+  将显示其第一个不可用的步骤及其原因。
 
   .. versionchanged:: 4.4
-    If :cmake-workflow-option:`--presets-file` is specified, neither of
-    ``CMakePresets.json`` nor ``CMakeUserPresets.json`` are required to be
-    present, and only presets defined in the given ``<file>`` will be listed.
-    Otherwise, they are required to be present in the top level source
-    directory.  In prior versions, this was strictly required.
+    如果指定了 :cmake-workflow-option:`--presets-file`，则 ``CMakePresets.json``
+    和 ``CMakeUserPresets.json`` 均不要求存在，且只列出给定的 ``<file>`` 中定义的预设。
+    否则，要求它们存在于顶层源目录中。在先前的版本中，这是严格要求的。
 
   .. versionadded:: 4.5
-    Support for the ``defined`` value.
+    对 ``defined`` 值的支持。
 
 .. option:: --fresh
 
