@@ -537,11 +537,9 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
     ``abstractTargetIndexes``
       .. codemodel-versionadded:: 2.9
 
-      Optional member that is present when the directory itself has abstract
-      targets, excluding those belonging to subdirectories.
-      The value is a JSON array of entries corresponding to the abstract
-      targets.  Each entry is an unsigned integer 0-based index into the main
-      ``abstractTargets`` array.
+      当目录本身具有抽象目标时出现的可选成员，不包括属于子目录的目标。该值是一个 JSON 数组，
+      包含与抽象目标对应的条目。每个条目都是一个基于 0 的无符号整数到主 ``abstractTargets``
+      数组的索引。
 
     ``minimumCMakeVersion``
       当目录已知CMake的最低要求版本时出现的可选成员。这是对目录本身或其祖先之一的\
@@ -563,7 +561,7 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
       .. codemodel-versionadded:: 2.3
 
       一个JSON字符串，指定一个相对于代码模型文件到另一个包含\
-      `"codemodel" version 2 "directory" object`_\ 的JSON文件的路径
+      :ref:`"codemodel" version 2 "directory" object` 的JSON文件的路径
 
   ``projects``
     与构建系统中定义的顶层项目和子项目相对应的条目的JSON数组。每个（子）项目对应于一个源目录，\
@@ -594,18 +592,14 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
     ``abstractTargetIndexes``
       .. codemodel-versionadded:: 2.9
 
-      Optional member that is present when the project itself has
-      abstract targets, excluding those belonging to sub-projects.
-      The value is a JSON array of entries corresponding to the abstract
-      targets.  Each entry is an unsigned integer 0-based index into the main
-      ``abstractTargets`` array.
+      当项目本身具有抽象目标时出现的可选成员，不包括属于子项目的目标。该值是一个 JSON 数组，
+      包含与抽象目标对应的条目。每个条目都是一个基于 0 的无符号整数到主 ``abstractTargets``
+      数组的索引。
 
   ``targets``
-    A JSON array of entries corresponding to the build system targets.
-    Such targets are created by calls to :command:`add_executable`,
-    :command:`add_library`, and :command:`add_custom_target`, excluding
-    imported targets and interface libraries that do not generate any
-    build rules.  Each entry is a JSON object containing members:
+    与构建系统目标相对应的条目的 JSON 数组。此类目标由对 :command:`add_executable`、
+    :command:`add_library` 和 :command:`add_custom_target` 的调用创建，不包括导入目标和
+    不会生成任何构建规则的接口库。每个条目是一个 JSON 对象，包含以下成员：
 
     ``name``
       指定目标名称的字符串。
@@ -627,59 +621,52 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
   ``abstractTargets``
     .. codemodel-versionadded:: 2.9
 
-    A JSON array of entries corresponding to targets that are not present
-    in the build system.  These are imported targets or interface libraries
-    created by calls to :command:`add_executable` or :command:`add_library`.
-    In the case of interface libraries, only those that are not part of the
-    build system are included in this array.  Interface libraries that do
-    participate in the build system will be included in the ``targets``
-    array instead.
+    与不在构建系统中的目标相对应的条目的 JSON 数组。这些是由对 :command:`add_executable`
+    或 :command:`add_library` 的调用创建的导入目标或接口库。就接口库而言，只有不属于构建系统
+    的那些才会包含在此数组中。而确实参与构建系统的接口库则会包含在 ``targets`` 数组中。
 
-    Each entry is a JSON object containing members:
+    每个条目是一个 JSON 对象，包含以下成员：
 
     ``name``
-      A string specifying the target name.
+      指定目标名称的字符串。
 
     ``id``
-      A string uniquely identifying the target.  This matches the ``id``
-      field in the file referenced by ``jsonFile``.
+      唯一标识目标的字符串。这与 ``jsonFile`` 引用的文件中的 ``id`` 字段相匹配。
 
     ``directoryIndex``
-      An unsigned integer 0-based index into the main ``directories`` array
-      indicating the build system directory in which the target is defined.
+      一个基于 0 的无符号整数到主 ``directories`` 数组的索引，指示在其中定义目标的
+      构建系统目录。
 
     ``projectIndex``
-      An unsigned integer 0-based index into the main ``projects`` array
-      indicating the build system project in which the target is defined.
+      在主 ``projects`` 数组中基于 0 的无符号整数索引，指示在其中定义目标的构建系统项目。
 
     ``jsonFile``
-      A JSON string specifying a path relative to the codemodel file
-      to another JSON file containing a
-      `“codemodel”版本2“target”对象`_.
+      一个 JSON 字符串，指定从代码模型文件到包含 `“codemodel”版本2“target”对象`_
+      的另一个 JSON 文件的相对路径。
 
-"codemodel" version 2 "directory" object
+.. _`"codemodel" version 2 "directory" object`:
+
+“codemodel” 版本 2 “directory” 对象
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 4.1
-  The ``directory`` object reply is described in machine-readable form by
-  :download:`this JSON schema </manual/file_api/schema_directory.json>`.
+  ``directory`` 对象的应答由 :download:`此 JSON schema </manual/file_api/schema_directory.json>`
+  以机器可读形式描述。
 
-A codemodel "directory" object is referenced by a `"codemodel" version 2`_
-object's ``directories`` array.  Each "directory" object is a JSON object
-with members:
+代码模型“目录”对象由 `"codemodel" version 2`_ 对象的 ``directories`` 数组引用。
+每个“目录”对象都是一个 JSON 对象，包含以下成员：
 
 ``codemodelVersion``
   .. codemodel-versionadded:: 2.9
 
-  This specifies the codemodel version this file is part of.  It will match
-  the ``version`` field of the codemodel object kind that references this file.
-  It is a JSON object with the following members:
+  它指定此文件所属的代码模型版本。它与引用此文件的代码模型对象类型的 ``version`` 字段相匹配。
+  它是一个 JSON 对象，包含以下成员：
 
   ``major``
-    The codemodel major version.
+    代码模型的主版本。
 
   ``minor``
-    The codemodel minor version.
+    代码模型的次版本。
 
 ``paths``
   包含以下成员的JSON对象：
@@ -849,7 +836,7 @@ with members:
 
     .. codemodel-versionchanged:: 2.11
 
-      This field additionally accounts for ``SOURCES`` file sets.
+      此字段还会额外计入 ``SOURCES`` 文件集。
 
   ``fileSetDirectories``
     .. codemodel-versionadded:: 2.4
@@ -1636,7 +1623,7 @@ with members:
 “codemodel”版本2“backtrace graph”对象
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`"codemodel" version 2 "directory" object`_\ 或\ `“codemodel”版本2“target”对象`_\ 的\
+:ref:`"codemodel" version 2 "directory" object` 或\ `“codemodel”版本2“target”对象`_\ 的\
 ``backtraceGraph``\ 成员是一个描述回溯图的JSON对象。它的节点是从包含对象的其他地方的\
 ``backtrace``\ 成员引用的。回溯图对象的成员有：
 
