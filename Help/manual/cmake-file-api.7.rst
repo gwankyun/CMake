@@ -886,8 +886,8 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. versionadded:: 4.1
-  The ``target`` object reply is described in machine-readable form by
-  :download:`this JSON schema </manual/file_api/schema_target.json>`.
+  ``target`` 对象的应答由 :download:`此 JSON schema </manual/file_api/schema_target.json>`
+  以机器可读形式描述。
 
 代码模型“目标”对象由\ `"codemodel" version 2`_\ 对象的\ ``targets``\ 数组引用。每个“目标”对\
 象都是一个JSON对象，包含以下成员：
@@ -895,15 +895,14 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
 ``codemodelVersion``
   .. codemodel-versionadded:: 2.9
 
-  This specifies the codemodel version this file is part of.  It will match
-  the ``version`` field of the codemodel object kind that references this file.
-  It is a JSON object with the following members:
+  它指定此文件所属的代码模型版本。它与引用此文件的代码模型对象类型的 ``version`` 字段相匹配。
+  它是一个 JSON 对象，包含以下成员：
 
   ``major``
-    The codemodel major version.
+    代码模型的主版本。
 
   ``minor``
-    The codemodel minor version.
+    代码模型的次版本。
 
 ``name``
   指定目标逻辑名称的字符串。
@@ -918,45 +917,37 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
 
   .. codemodel-versionchanged:: 2.9
 
-    ``UNKNOWN_LIBRARY`` is now also a possible value.  It corresponds to a
-    library created using :command:`add_library(IMPORTED)` with the ``UNKNOWN``
-    library type.
+    ``UNKNOWN_LIBRARY`` 现在也是可能的取值。它对应于使用 :command:`add_library(IMPORTED)`
+    并指定 ``UNKNOWN`` 库类型创建的库。
 
 ``imported``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that is present with boolean value ``true`` if the
-  target is an imported target.
+  可选成员，当目标是导入目标时以布尔值 ``true`` 出现。
 
 ``local``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that is present with boolean value ``true`` if the
-  target is only defined with local scope rather than being a global target.
-  Currently, only imported targets will potentially have this field.
+  可选成员，当目标仅以局部作用域定义而非全局目标时以布尔值 ``true`` 出现。目前，
+  只有导入目标才可能具有此字段。
 
 ``abstract``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that is present with boolean value ``true`` if the
-  target is an abstract target.  Abstract targets are not part of the build
-  system, they only exist to describe dependencies or to provide usage
-  requirements to targets that link to them.  Examples include imported targets
-  and interface libraries that have no generated sources.  Abstract targets
-  cannot be built, so they should not be presented to the user as a buildable
-  target.
+  可选成员，当目标是抽象目标时以布尔值 ``true`` 出现。抽象目标不属于构建系统，它们的存在
+  只是为了描述依赖关系，或为链接到它们的目标提供使用需求。示例包括没有任何生成源文件的导入目标
+  和接口库。抽象目标无法被构建，因此不应作为可构建的目标呈现给用户。
 
-  Abstract targets were not included in codemodel version 2.8 and earlier.
+  在代码模型版本 2.8 及更早版本中，不包含抽象目标。
 
 ``symbolic``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that is present with boolean value ``true`` if the target
-  is :prop_tgt:`SYMBOLIC`.  Symbolic targets are created by calls to
-  :command:`add_library(INTERFACE SYMBOLIC) <add_library(INTERFACE-SYMBOLIC)>`,
-  and are also abstract targets that are not part of the build system.
+  可选成员，当目标为 :prop_tgt:`SYMBOLIC` 时以布尔值 ``true`` 出现。符号目标由对
+  :command:`add_library(INTERFACE SYMBOLIC) <add_library(INTERFACE-SYMBOLIC)>`
+  的调用创建，并且也是不属于构建系统的抽象目标。
 
-  Symbolic targets were not included in codemodel version 2.8 and earlier.
+  在代码模型版本 2.8 及更早版本中，不包含符号目标。
 
 ``backtrace``
   当CMake语言回溯到创建目标的源代码中的命令时出现的可选成员。该值是\ ``backtraceGraph``\
