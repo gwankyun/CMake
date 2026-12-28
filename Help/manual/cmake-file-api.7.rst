@@ -1096,21 +1096,16 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
     的场景中，当设置了\ :prop_tgt:`VS_DEBUGGER_WORKING_DIRECTORY`\ 时，该成员也会出现。
 
 ``dependencies``
-  Optional member that is present when the target depends on other targets.
-  It is only present if the target is part of the build system.
-  Imported targets are not part of the build system.  Interface libraries
-  are only part of the build system if they have sources or file sets.
+  可选成员，当目标依赖其他目标时会出现。只有当目标属于构建系统时，该成员才会出现。
+  导入目标不属于构建系统。接口库只有在拥有源文件或文件集时才属于构建系统。
 
-  The value is a JSON array of entries corresponding to the build dependencies.
-  The array includes not just direct dependencies, but also transitive
-  dependencies.  All listed targets will build before this one.
+  该值是一个 JSON 数组，包含与构建依赖相对应的条目。该数组不仅包括直接依赖，还包括传递依赖。
+  所有列出的目标都将在此目标之前构建。
 
-  The list of dependencies reflects the *build graph* dependencies, not
-  necessarily the link dependencies.  If there are cycles in the link
-  dependencies of static libraries, not all link dependencies will be
-  reflected in this list of build graph dependencies.
+  依赖列表反映的是 *构建图* 依赖，不一定是链接依赖。如果静态库的链接依赖中存在环，
+  则并非所有链接依赖都会反映在此构建图依赖列表中。
 
-  Each entry is a JSON object with members:
+  每个条目是一个 JSON 对象，包含以下成员：
 
   ``id``
     唯一标识此目标所依赖的目标的字符串。这与另一个目标的主\ ``id``\ 成员相匹配。
