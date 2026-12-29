@@ -1118,94 +1118,68 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
 ``linkLibraries``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that may be present when the target links directly to one or
-  more other targets or libraries.  It contains items that are used when
-  linking this target.  These come from the target's
-  :prop_tgt:`LINK_LIBRARIES` property (evaluated non-transitively), or the
-  :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` property of another target it
-  links to directly or transitively.
+  可选成员，当目标直接链接到一个或多个其他目标或库时可能出现。它包含链接此目标时所使用的条目。
+  这些条目来自目标的 :prop_tgt:`LINK_LIBRARIES` 属性（以非传递方式求值），或来自它直接或
+  传递链接到的另一目标的 :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` 属性。
 
-  Items that are only applied as usage requirements (such as being wrapped in a
-  :genex:`$<COMPILE_ONLY:...>` expression) will not be present in this member.
+  仅作为使用需求应用的条目（例如被包裹在 :genex:`$<COMPILE_ONLY:...>` 表达式中）不会出现在此成员中。
 
-  The value is a JSON array of entries.  Each entry is a JSON object with
-  members:
+  该值是一个由条目构成的 JSON 数组。每个条目是一个 JSON 对象，包含以下成员：
 
   ``id``
-    Optional member that is present when the library to be linked is a target.
-    It uniquely identifies the target on which this one has a direct link
-    relationship.  This matches the main ``id`` member of that other target.
+    可选成员，当要链接的库是一个目标时会出现。它唯一标识与此目标具有直接链接关系的目标。
+    这与另一个目标的主 ``id`` 成员相匹配。
 
-    The target this ``id`` identifies is not necessarily part of the build
-    system.  It may be an imported target or an interface library with no
-    sources or file sets.
+    此 ``id`` 所标识的目标不一定是构建系统的一部分。它可能是导入目标，
+    或是没有源文件或文件集的接口库。
 
-    Exactly one of ``id`` or ``fragment`` will always be present.
+    ``id`` 或 ``fragment`` 中恰好会有一个存在。
 
   ``fragment``
-    Optional member that is present when the library to be linked is not a
-    target.  It is a string containing the raw linker command line arguments
-    that capture the relationship.  These will typically be linking to
-    libraries or frameworks by name rather than as a target.
+    可选成员，当要链接的库不是一个目标时会出现。它是一个字符串，包含刻画此关系的原始链接器
+    命令行参数。这些通常是以名称而非目标的形式链接到库或框架。
 
-    Exactly one of ``id`` or ``fragment`` will always be present.
+    ``id`` 或 ``fragment`` 中恰好会有一个存在。
 
   ``backtrace``
-    Optional member that is present when a CMake language backtrace to
-    the command invocation that created this relationship is available.
-    The value is an unsigned integer 0-based index into the
-    ``backtraceGraph`` member's ``nodes`` array.
+    当存在到创建此关系的命令调用的 CMake 语言回溯时，该可选成员可用。该值是
+    ``backtraceGraph`` 成员的 ``nodes`` 数组中基于 0 的无符号整数索引。
 
   ``fromDependency``
-    Optional member that is only present when the relationship is the result of
-    an :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` target property on one of
-    this target's directly or transitively linked libraries.  It is a JSON
-    object with one member:
+    可选成员，仅当此关系是此目标直接或传递链接的某个库上的
+    :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` 目标属性的结果时才会出现。
+    它是一个 JSON 对象，只有一个成员：
 
     ``id``
-      A string uniquely identifying the target whose
-      :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` property created the
-      relationship.  The value matches the main ``id`` member of that target.
+      一个字符串，唯一标识其 :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT`
+      属性创建了此关系的目标。该值与该目标的主 ``id`` 成员相匹配。
 
 ``interfaceLinkLibraries``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that may be present when the target has one or more interface
-  link libraries.  It contains items that are used when linking consumers of
-  this target.  These come from the target's
-  :prop_tgt:`INTERFACE_LINK_LIBRARIES` property.
+  可选成员，当目标拥有一个或多个接口链接库时可能出现。它包含链接此目标的消费者时所使用的条目。
+  这些条目来自目标的 :prop_tgt:`INTERFACE_LINK_LIBRARIES` 属性。
 
-  Items that are only applied as usage requirements (such as being wrapped in a
-  :genex:`$<COMPILE_ONLY:...>` expression) will not be present in this member.
+  仅作为使用需求应用的条目（例如被包裹在 :genex:`$<COMPILE_ONLY:...>` 表达式中）不会出现在此成员中。
 
-  The value is a JSON array of entries.  Each entry is a JSON object with
-  members:
+  该值是一个由条目构成的 JSON 数组。每个条目是一个 JSON 对象，包含以下成员：
 
   ``id``
-    Optional member that is present when the interface link library is for a
-    target.  It uniquely identifies that target, with the value matching the
-    main ``id`` member of that target.
+    可选成员，当接口链接库对应某个目标时会出现。它唯一标识该目标，其值与该目标的主 ``id`` 成员相匹配。
 
-    The target this ``id`` identifies is not necessarily part of the build
-    system.  It may be an imported target or an interface library with no
-    sources or file sets.
+    此 ``id`` 所标识的目标不一定是构建系统的一部分。它可能是导入目标，或是没有源文件或文件集的接口库。
 
-    Exactly one of ``id`` or ``fragment`` will always be present.
+    ``id`` 或 ``fragment`` 中恰好会有一个存在。
 
   ``fragment``
-    Optional member that is present when the interface link library is not for
-    a target.  It is a string containing the raw linker command line arguments
-    to be applied to consumers of this target's interface link libraries.
-    These will typically be linker arguments for linking to libraries or
-    frameworks by name rather than as a target.
+    可选成员，当接口链接库不对应目标时会出现。它是一个字符串，包含要应用于此目标接口链接库的
+    消费者的原始链接器命令行参数。这些通常是以名称而非目标的形式链接到库和框架的链接器参数。
 
-    Exactly one of ``id`` or ``fragment`` will always be present.
+    ``id`` 或 ``fragment`` 中恰好会有一个存在。
 
   ``backtrace``
-    Optional member that is present when a CMake language backtrace to the
-    command invocation that created this interface relationship is available.
-    The value is an unsigned integer 0-based index into the
-    ``backtraceGraph`` member's ``nodes`` array.
+    当存在到创建此接口关系的命令调用的 CMake 语言回溯时，该可选成员可用。该值是
+    ``backtraceGraph`` 成员的 ``nodes`` 数组中基于 0 的无符号整数索引。
 
 ``compileDependencies``
   .. codemodel-versionadded:: 2.9
