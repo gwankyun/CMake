@@ -1184,44 +1184,33 @@ CMake基于文件的API使用以下类型的JSON对象报告构建系统的语�
 ``compileDependencies``
   .. codemodel-versionadded:: 2.9
 
-  Optional member that may be present when the target links directly to one or
-  more other targets that may provide usage requirements to this one.  They
-  affect how this target's sources are compiled.  These relationships are
-  defined by the target's :prop_tgt:`LINK_LIBRARIES` property (evaluated
-  non-transitively) and the :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT`
-  property of other targets it links to directly or transitively.
+  可选成员，当目标直接链接到一个或多个可能向其提供使用需求的其他目标时可能出现。它们会影响此
+  目标的源文件的编译方式。这些关系由目标的 :prop_tgt:`LINK_LIBRARIES` 属性
+  （以非传递方式求值）以及它直接或传递链接到的其他目标的
+  :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` 属性定义。
 
-  Relationships that only apply linking requirements (such as being wrapped
-  in a :genex:`$<LINK_ONLY:...>` expression) will not be present in this
-  member.
+  仅应用链接要求的关系（例如被包裹在 :genex:`$<LINK_ONLY:...>` 表达式中）不会出现在此成员中。
 
-  The value is a JSON array of entries.  Each entry is a JSON object with
-  members:
+  该值是一个由条目构成的 JSON 数组。每个条目是一个 JSON 对象，包含以下成员：
 
   ``id``
-    A string uniquely identifying the target on which this target directly
-    depends.  This matches the main ``id`` member of the other target.
+    唯一标识此目标所直接依赖的目标的字符串。这与另一个目标的主 ``id`` 成员相匹配。
 
-    The target this ``id`` identifies is not necessarily part of the build
-    system.  It may be an imported target or an interface library with no
-    sources or file sets.
+    此 ``id`` 所标识的目标不一定是构建系统的一部分。它可能是导入目标，
+    或是没有源文件或文件集的接口库。
 
   ``backtrace``
-    Optional member that is present when a CMake language backtrace to
-    the command invocation that created this relationship is available.
-    The value is an unsigned integer 0-based index into the
-    ``backtraceGraph`` member's ``nodes`` array.
+    当存在到创建此关系的命令调用的 CMake 语言回溯时，该可选成员可用。该值是
+    ``backtraceGraph`` 成员的 ``nodes`` 数组中基于 0 的无符号整数索引。
 
   ``fromDependency``
-    Optional member that is only present when the relationship is the result of
-    an :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` target property on one of
-    this target's directly or transitively linked libraries.  It is a JSON
-    object with one member:
+    可选成员，仅当此关系是此目标直接或传递链接的某个库上的
+    :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` 目标属性的结果时才会出现。
+    它是一个 JSON 对象，只有一个成员：
 
     ``id``
-      A string uniquely identifying the target whose
-      :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT` property created the
-      relationship.  The value matches the main ``id`` member of that target.
+      一个字符串，唯一标识其 :prop_tgt:`INTERFACE_LINK_LIBRARIES_DIRECT`
+      属性创建了此关系的目标。该值与该目标的主 ``id`` 成员相匹配。
 
 ``interfaceCompileDependencies``
   .. codemodel-versionadded:: 2.9
